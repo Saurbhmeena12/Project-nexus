@@ -1,27 +1,9 @@
 import { motion } from "motion/react";
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend } from "recharts";
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from "recharts";
 import { Info, Download, Filter } from "lucide-react";
+import data from "../data/analysis.json";
 
-const trendData = [
-  { time: "08:00", signal: 45, entropy: 2.1 },
-  { time: "09:00", signal: 52, entropy: 2.3 },
-  { time: "10:00", signal: 48, entropy: 2.0 },
-  { time: "11:00", signal: 61, entropy: 1.8 },
-  { time: "12:00", signal: 55, entropy: 2.4 },
-  { time: "13:00", signal: 67, entropy: 2.2 },
-  { time: "14:00", signal: 73, entropy: 1.9 },
-  { time: "15:00", signal: 69, entropy: 2.0 },
-  { time: "16:00", signal: 82, entropy: 1.7 },
-  { time: "17:00", signal: 78, entropy: 1.8 },
-  { time: "18:00", signal: 85, entropy: 1.6 },
-];
-
-const compositionData = [
-  { name: "Protons", value: 400 },
-  { name: "Electrons", value: 300 },
-  { name: "Neutrons", value: 300 },
-  { name: "Bosons", value: 200 },
-];
+const { trendData, compositionData } = data;
 
 export default function Analysis() {
   return (
@@ -35,9 +17,13 @@ export default function Analysis() {
           <button className="flex items-center gap-2 bg-neutral-900 border border-neutral-800 px-4 py-2 rounded-lg text-sm hover:bg-neutral-800 transition-colors">
             <Filter size={14} /> Filter Parameters
           </button>
-          <button className="flex items-center gap-2 bg-emerald-500 text-black px-4 py-2 rounded-lg text-sm font-bold hover:bg-emerald-400 transition-colors">
+          <a 
+            href="/dataset_v42.csv" 
+            download 
+            className="flex items-center gap-2 bg-emerald-500 text-black px-4 py-2 rounded-lg text-sm font-bold hover:bg-emerald-400 transition-colors"
+          >
             <Download size={14} /> Export Dataset
-          </button>
+          </a>
         </div>
       </div>
 

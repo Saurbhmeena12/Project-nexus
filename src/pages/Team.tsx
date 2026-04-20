@@ -1,26 +1,6 @@
 import { motion } from "motion/react";
 import { Linkedin, Mail, Twitter, Globe } from "lucide-react";
-
-const team = [
-  {
-    name: "Dr. Elena Vance",
-    role: "Lead Theoretical Physicist",
-    bio: "Pioneer in quantum field theory and its applications in biological synchronization.",
-    avatar: "https://picsum.photos/seed/vance/100/100"
-  },
-  {
-    name: "Prof. Julian Thorne",
-    role: "Senior Computational Biologist",
-    bio: "Expressed expertise in mapping neural firing patterns to quantum state decay.",
-    avatar: "https://picsum.photos/seed/thorne/100/100"
-  },
-  {
-    name: "Dr. Sarah Chen",
-    role: "Ethics & Policy Director",
-    bio: "Ensuring the responsible development of sub-atomic research protocols.",
-    avatar: "https://picsum.photos/seed/chen/100/100"
-  }
-];
+import team from "../data/team.json";
 
 export default function Team() {
   return (

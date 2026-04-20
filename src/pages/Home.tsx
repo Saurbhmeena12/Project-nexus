@@ -2,19 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Sparkles, ArrowRight, Activity, Zap, Shield, Microscope } from "lucide-react";
 import { getResearchSummary } from "../lib/gemini";
-
-const researchData = {
-  project: "Quantum Synchronization in Biological Systems",
-  progress: 78,
-  activeNodes: 124,
-  dataThroughput: "4.2 TB/s",
-  efficiencyGain: "+12.4%",
-  recentFindings: [
-    "Observed phase coherence in avian navigation receptors at room temperature.",
-    "Mapped synaptic firing patterns with 0.4nm precision.",
-    "Correlated metabolic rate with quantum tunnel probability in enzymes."
-  ]
-};
+import researchData from "../data/research.json";
 
 export default function Home() {
   const [summary, setSummary] = useState<string | null>(null);
@@ -55,7 +43,7 @@ export default function Home() {
             transition={{ delay: 0.2 }}
             className="text-lg text-neutral-400 italic font-serif"
           >
-            Investigating the intersection of quantum mechanics and evolutionary biology through high-precision computational mapping.
+            {researchData.missionStatement}
           </motion.p>
           <motion.div 
             initial={{ opacity: 0, y: 20 }}

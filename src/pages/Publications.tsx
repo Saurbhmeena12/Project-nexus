@@ -1,51 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { FileText, ChevronDown, ChevronUp, Download, Eye, Calendar, Tag } from "lucide-react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
-
-const publications = [
-  {
-    id: 1,
-    year: "2026",
-    title: "Quantum Entanglement in Avian Magnetoreception: A High-Resolution Map",
-    journal: "Nature Physics",
-    authors: "Vance, E., Thorne, J., et al.",
-    tags: ["Quantum Biology", "Biophysics"],
-    abstract: "We present the first room-temperature observation of quantum coherence lifetimes exceeding 100 microseconds in the cryptochrome proteins of migrating Passerines. Our findings suggest a novel error-correction mechanism occurring at the synaptic interface."
-  },
-  {
-    id: 2,
-    year: "2026",
-    title: "Recursive Branching in Neural Networks: From Theory to Observation",
-    journal: "Journal of Frontiers in Science",
-    authors: "Chen, S., Vance, E.",
-    tags: ["Neural Networks", "Complexity"],
-    abstract: "This study explores the recursive nature of synaptic firing during high-demand cognitive tasks. By utilizing sub-atomic computational modeling, we identified patterns that mirror fractal geometry in pre-frontal cortex transitions."
-  },
-  {
-    id: 3,
-    year: "2025",
-    title: "Metabolic Probabilities: Quantum Tunneling in Enzymatic Catalysis",
-    journal: "The Biophysical Review",
-    authors: "Thorne, J.",
-    tags: ["Enzymology", "Quantum Mechanics"],
-    abstract: "Investigating the acceleration of enzymatic reaction rates through heavy-atom quantum tunneling. We demonstrate that traditional transition state theory underestimates metabolic velocity by 15-20%."
-  },
-  {
-    id: 4,
-    year: "Archive",
-    title: "Early Observations of Coherence in Photosynthetic Complexes",
-    journal: "Nexus Foundational Papers",
-    authors: "Nexus Collective",
-    tags: ["Photosynthesis", "History"],
-    abstract: "Review of foundational experiments that first hinted at quantum efficiency in energy transfer within chlorosomes."
-  }
-];
+import publications from "../data/publications.json";
+import { cn } from "../lib/utils";
 
 export default function Publications() {
   const [activeTab, setActiveTab] = useState("2026");

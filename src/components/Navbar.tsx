@@ -2,12 +2,7 @@ import { NavLink } from "react-router-dom";
 import { Beaker, BarChart3, BookOpen, Users, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+import { cn } from "../lib/utils";
 
 const navItems = [
   { name: "Overview", path: "/", icon: Beaker },
