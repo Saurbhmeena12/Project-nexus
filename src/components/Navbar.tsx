@@ -13,6 +13,7 @@ const navItems = [
   { name: "Overview", path: "/", icon: Beaker },
   { name: "Analysis", path: "/analysis", icon: BarChart3 },
   { name: "Methodology", path: "/methodology", icon: BookOpen },
+  { name: "Publications", path: "/publications", icon: BookOpen },
   { name: "Team", path: "/team", icon: Users },
 ];
 
