@@ -1,15 +1,63 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { FileText, ChevronDown, ChevronUp, Download, Eye, Calendar, Tag } from "lucide-react";
+import { FileText, ChevronDown, ChevronUp, Download, Eye, Calendar, Tag, Search, SearchX } from "lucide-react";
 import publications from "../data/publications.json";
 import { cn } from "../lib/utils";
 
-export default function Publications() {
-  const [activeTab, setActiveTab] = useState("2026");
-  const [expandedId, setExpandedId] = useState<number | null>(null);
+type Publication = (typeof publications)[number];
 
-  const tabs = ["2026", "2025", "Archive"];
-  const filteredPubs = publications.filter(p => p.year === activeTab);
+/** Generate a plain-text citation/reprint file and trigger a browser download. */
+function downloadCitation(pub: Publication) {
+  const content = [
+    pub.title,
+    "=".repeat(pub.title.length),
+    "",
+    `Authors:  ${pub.authors}`,
+    `Journal: ${pub.journal}`,
+    `Year:    ${pub.year}`,
+    `DOI:     10.1038/nexus.${pub.id}42`,
+    `Tags:    ${pub.tags.join(", ")}`,
+    "",
+    "Abstract:",
+    pub.abstract,
+    "",
+    "— Nexus Research Portal (nexus-institute.example)",
+    "",
+  ].join("\n");
+
+  const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `nexus-${pub.id}-${pub.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60)}.txt`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+// Tabs derived from the data itself: numeric years newest-first, "Archive" last.
+const tabs = Array.from(new Set(publications.map((p) => p.year))).sort((a, b) => {
+  if (a === "Archive") return 1;
+  if (b === "Archive") return -1;
+  return Number(b) - Number(a);
+});
+
+export default function Publications() {
+  const [activeTab, setActiveTab] = useState(tabs[0]);
+  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const [query, setQuery] = useState("");
+
+  const filteredPubs = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return publications.filter((p) => {
+      if (p.year !== activeTab) return false;
+      if (!q) return true;
+      return [p.title, p.authors, p.journal, ...p.tags]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [activeTab, query]);
 
   return (
     <div className="space-y-12">
@@ -18,22 +66,36 @@ export default function Publications() {
         <p className="text-neutral-500 max-w-2xl">Access our library of peer-reviewed research, whitepapers, and technical documentation defining the edge of modular physics.</p>
       </div>
 
-      {/* TABS COMPONENT */}
-      <div className="flex p-1 bg-neutral-900 border border-neutral-800 rounded-2xl w-fit">
-        {tabs.map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={cn(
-              "px-6 py-2 rounded-xl text-sm font-bold tracking-tight transition-all",
-              activeTab === tab 
-              ? "bg-emerald-500 text-black shadow-lg" 
-              : "text-neutral-400 hover:text-neutral-200"
-            )}
-          >
-            {tab}
-          </button>
-        ))}
+      {/* Search + tabs */}
+      <div className="flex flex-col md:flex-row md:items-center gap-4">
+        <div className="flex p-1 bg-neutral-900 border border-neutral-800 rounded-2xl w-fit" role="group" aria-label="Publication year">
+          {tabs.map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              aria-pressed={activeTab === tab}
+              className={cn(
+                "px-6 py-2 rounded-xl text-sm font-bold tracking-tight transition-all",
+                activeTab === tab
+                  ? "bg-emerald-500 text-black shadow-lg"
+                  : "text-neutral-400 hover:text-neutral-200"
+              )}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+        <label className="relative md:ml-auto w-full md:w-80">
+          <span className="sr-only">Search publications</span>
+          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search title, author, journal, tag…"
+            className="w-full bg-neutral-900 border border-neutral-800 rounded-2xl py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-emerald-500 transition-colors"
+          />
+        </label>
       </div>
 
       {/* PUBLICATIONS LIST */}
@@ -69,19 +131,25 @@ export default function Publications() {
 
                 <div className="flex gap-2 w-full md:w-auto">
                   {/* BUTTON WITH DETAILS (Toggle) */}
-                  <button 
+                  <button
                     onClick={() => setExpandedId(expandedId === pub.id ? null : pub.id)}
+                    aria-expanded={expandedId === pub.id}
                     className={cn(
                       "flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-bold border transition-all",
-                      expandedId === pub.id 
-                        ? "bg-neutral-800 border-neutral-700 text-white" 
+                      expandedId === pub.id
+                        ? "bg-neutral-800 border-neutral-700 text-white"
                         : "bg-neutral-900 border-neutral-800 text-neutral-300 hover:bg-neutral-800"
                     )}
                   >
                     {expandedId === pub.id ? <ChevronUp size={16} /> : <Eye size={16} />}
                     {expandedId === pub.id ? "Hide Abstract" : "View Abstract"}
                   </button>
-                  <button className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500 hover:text-black transition-all">
+                  <button
+                    onClick={() => downloadCitation(pub)}
+                    aria-label={`Download citation for "${pub.title}"`}
+                    title="Download citation (.txt)"
+                    className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500 hover:text-black transition-all"
+                  >
                     <Download size={18} />
                   </button>
                 </div>
@@ -111,6 +179,27 @@ export default function Publications() {
             </motion.div>
           ))}
         </AnimatePresence>
+
+        {filteredPubs.length === 0 && (
+          <div className="p-12 rounded-3xl border border-dashed border-neutral-800 text-center space-y-4">
+            <SearchX size={28} className="mx-auto text-neutral-600" />
+            <p className="text-neutral-400">
+              No publications in <span className="text-white font-bold">{activeTab}</span>
+              {query.trim() && (
+                <> match “<span className="text-emerald-400">{query.trim()}</span>”</>
+              )}
+              .
+            </p>
+            {query.trim() && (
+              <button
+                onClick={() => setQuery("")}
+                className="text-sm font-bold text-emerald-400 hover:text-emerald-300 transition-colors"
+              >
+                Clear search
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* CTA Section */}
@@ -119,9 +208,12 @@ export default function Publications() {
           <h4 className="text-lg font-bold text-white">Full Library Access</h4>
           <p className="text-sm text-neutral-500">Request access to restricted archival data and raw computation logs.</p>
         </div>
-        <button className="bg-white text-black px-8 py-3 rounded-xl font-bold hover:bg-neutral-200 transition-all whitespace-nowrap">
+        <a
+          href="mailto:library@nexus-institute.example?subject=Full%20Library%20Access%20Request"
+          className="bg-white text-black px-8 py-3 rounded-xl font-bold hover:bg-neutral-200 transition-all whitespace-nowrap"
+        >
           Contact Library
-        </button>
+        </a>
       </div>
     </div>
   );

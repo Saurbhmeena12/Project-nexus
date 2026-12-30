@@ -1,20 +1,108 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Nexus Research Portal
 
-# Run and deploy your AI Studio app
+A scientific research analysis and data-visualization portal for the Nexus
+Institute's **Quantum Synchronization in Biological Systems** programme —
+with AI-powered summaries, methodology explainers, and a research assistant
+(powered by Google Gemini when an API key is configured).
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/22da2a6b-4673-4f66-b39f-9775c243e198
+- **Overview** — programme status (progress, nodes, throughput), recent
+  findings, and an AI synthesis summary.
+- **Analysis** — temporal signal-vs-entropy chart and sub-atomic distribution
+  with working filters (time window, series toggles) and a downloadable
+  CSV dataset (`public/dataset_v42.csv`).
+- **Methodology** — interactive explainers for the four core research
+  techniques, with the research lifecycle.
+- **Publications** — year-tabbed, searchable library with expandable
+  abstracts and downloadable citations.
+- **Team** — researcher profiles with contact links.
+- **Research Assistant** — floating chat widget with conversation history;
+  works offline with locally generated answers when no Gemini key is set.
 
-## Run Locally
+## Tech stack
 
-**Prerequisites:**  Node.js
+React 19 · TypeScript · Vite 8 · Tailwind CSS 4 · React Router 7 ·
+Recharts · Motion · Lucide · `@google/genai`
 
+## Quick start
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+**Prerequisites:** Node.js 20+
+
+```bash
+npm install
+cp .env.example .env.local   # then set your Gemini key (optional, see below)
+npm run dev                  # http://localhost:3000
+```
+
+### Environment variables
+
+| Variable | Required | Description |
+|---|---|---|
+| `GEMINI_API_KEY` | No | Gemini API key. AI Studio injects this automatically. |
+| `VITE_GEMINI_API_KEY` | No | Vite-native equivalent of the above. |
+| `VITE_GEMINI_MODEL` | No | Model override (defaults to `gemini-3.6-flash`). |
+| `APP_URL` | No | Host URL used for self-referential links (injected by AI Studio). |
+
+> Without an API key the portal runs in **offline mode**: summaries,
+> methodology explainers, and the assistant use locally generated content
+> derived from `src/data/*.json`, so every page remains fully functional.
+
+## Scripts
+
+| Script | Description |
+|---|---|
+| `npm run dev` | Start Vite dev server on port 3000 |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Type-check with `tsc --noEmit` |
+| `npm run clean` | Remove `dist/` |
+
+## Routes
+
+| Path | Page |
+|---|---|
+| `/` | Overview |
+| `/analysis` | Signal analysis & dataset export |
+| `/methodology` | Research methodology |
+| `/publications` | Publications library |
+| `/team` | Team profiles |
+| anything else | 404 page |
+
+## Project structure
+
+```
+src/
+  components/   Layout, Navbar, ResearchAssistant
+  data/         Static content (research, analysis, publications, team JSON)
+  lib/          gemini.ts (AI layer + offline fallbacks), utils.ts
+  pages/        Home, Analysis, Methodology, Publications, Team, NotFound
+public/         favicon.svg, dataset_v42.csv
+```
+
+Content is data-driven: edit the JSON files in `src/data/` to update the
+portal without touching components.
+
+## Deployment
+
+The app uses client-side routing, so direct visits to sub-paths need an SPA
+fallback rewrite. Rewrites are preconfigured for Vercel (`vercel.json`) and
+Netlify (`public/_redirects`); for other hosts, route all paths to
+`/index.html`.
+
+## Changelog
+
+### 1.0.0 — Dec 2026 update
+
+- Upgraded all dependencies to latest majors (Vite 8, React 19.3,
+  Tailwind 4.3, `@google/genai` 3, Motion 15, lucide-react 1.x); removed
+  unused `express`/`dotenv` scaffolding.
+- Gemini default model updated from the deprecated
+  `gemini-3-flash-preview` to `gemini-3.6-flash` (configurable), with
+  typed, offline fallbacks so the portal works without a key.
+- Route-level code splitting, proper 404 page, scroll-to-top on navigation.
+- Working UI throughout: Analysis filters, Publications search + citation
+  downloads, real navigation/contact links, assistant conversation history
+  and suggested prompts.
+- Accessibility pass (ARIA labels/pressed/expanded states, visible focus,
+  text selection re-enabled) and SEO/meta + favicon.

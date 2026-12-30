@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { Sparkles, ArrowRight, Activity, Zap, Shield, Microscope } from "lucide-react";
-import { getResearchSummary } from "../lib/gemini";
+import { Sparkles, ArrowRight, Activity, Zap, Shield, Microscope, BookOpen } from "lucide-react";
+import { getResearchSummary, isAIEnabled } from "../lib/gemini";
 import researchData from "../data/research.json";
 
 export default function Home() {
@@ -51,9 +52,20 @@ export default function Home() {
             transition={{ delay: 0.3 }}
             className="pt-4"
           >
-            <button className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black px-6 py-3 rounded-xl font-bold transition-all">
-              Explore Data <ArrowRight size={18} />
-            </button>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/analysis"
+                className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black px-6 py-3 rounded-xl font-bold transition-all"
+              >
+                Explore Data <ArrowRight size={18} />
+              </Link>
+              <Link
+                to="/publications"
+                className="flex items-center gap-2 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-white px-6 py-3 rounded-xl font-bold transition-all"
+              >
+                <BookOpen size={18} /> Publications
+              </Link>
+            </div>
           </motion.div>
         </div>
         
@@ -88,6 +100,23 @@ export default function Home() {
               <metric.icon className="text-emerald-500" size={16} />
             </div>
             <div className="text-2xl font-bold font-mono text-white tracking-tight">{metric.value}</div>
+            {metric.label === "Overall Progress" && (
+              <div
+                className="h-1.5 rounded-full bg-neutral-800 overflow-hidden"
+                role="progressbar"
+                aria-valuenow={researchData.progress}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Overall research progress"
+              >
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: `${researchData.progress}%` }}
+                  transition={{ duration: 1, delay: 0.3 }}
+                  className="h-full rounded-full bg-emerald-500"
+                />
+              </div>
+            )}
           </motion.div>
         ))}
       </div>
@@ -98,6 +127,11 @@ export default function Home() {
           <div className="flex items-center gap-3">
             <Sparkles className="text-emerald-400" size={24} />
             <h2 className="text-2xl font-bold text-white tracking-tight">AI Synthesis Analysis</h2>
+            {!isAIEnabled && (
+              <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500 border border-neutral-800 rounded-full px-2.5 py-1">
+                Offline synthesis — configure Gemini for live AI
+              </span>
+            )}
           </div>
           <div className="p-8 rounded-3xl bg-emerald-500/5 border border-emerald-500/10 min-h-[200px]">
             {loading ? (

@@ -1,8 +1,10 @@
 import { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "./Navbar";
 import ResearchAssistant from "./ResearchAssistant";
 
 export default function Layout({ children }: { children: ReactNode }) {
+  const year = new Date().getFullYear();
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-200">
       <Navbar />
@@ -16,13 +18,14 @@ export default function Layout({ children }: { children: ReactNode }) {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 text-neutral-500 text-sm">
           <div className="flex flex-col gap-2">
             <span className="font-mono font-bold text-neutral-300 uppercase tracking-tighter">Nexus Research Portal</span>
-            <p>© 2026 Nexus Institute for Advanced Sciences. All rights reserved.</p>
+            <p>© {year} Nexus Institute for Advanced Sciences. All rights reserved.</p>
           </div>
-          <div className="flex gap-8">
-            <a href="#" className="hover:text-emerald-400 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-emerald-400 transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-emerald-400 transition-colors">Contact</a>
-          </div>
+          <nav className="flex flex-wrap justify-center gap-x-8 gap-y-2" aria-label="Footer">
+            <Link to="/methodology" className="hover:text-emerald-400 transition-colors">Methodology</Link>
+            <Link to="/publications" className="hover:text-emerald-400 transition-colors">Publications</Link>
+            <Link to="/team" className="hover:text-emerald-400 transition-colors">Team</Link>
+            <a href="mailto:contact@nexus-institute.example" className="hover:text-emerald-400 transition-colors">Contact</a>
+          </nav>
         </div>
       </footer>
     </div>

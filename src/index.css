@@ -8,8 +8,20 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-neutral-950 text-neutral-200 select-none;
+    @apply bg-neutral-950 text-neutral-200 antialiased;
+  }
+
+  ::selection {
+    @apply bg-emerald-500/90 text-black;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-emerald-400;
   }
 }
 

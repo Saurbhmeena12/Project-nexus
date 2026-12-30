@@ -1,10 +1,35 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Suspense, lazy, useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import Layout from "./components/Layout";
-import Home from "./pages/Home";
-import Analysis from "./pages/Analysis";
-import Methodology from "./pages/Methodology";
-import Publications from "./pages/Publications";
-import Team from "./pages/Team";
+import NotFound from "./pages/NotFound";
+
+// Route-level code splitting: each page loads on demand instead of one
+// ~1 MB bundle up front.
+const Home = lazy(() => import("./pages/Home"));
+const Analysis = lazy(() => import("./pages/Analysis"));
+const Methodology = lazy(() => import("./pages/Methodology"));
+const Publications = lazy(() => import("./pages/Publications"));
+const Team = lazy(() => import("./pages/Team"));
+
+/** Reset scroll position on navigation (SPA default keeps old offset). */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [pathname]);
+  return null;
+}
+
+function PageFallback() {
+  return (
+    <div className="py-24 flex flex-col items-center gap-4" aria-label="Loading page">
+      <div className="w-10 h-10 rounded-full border-2 border-neutral-800 border-t-emerald-400 animate-spin" />
+      <p className="text-xs font-mono uppercase tracking-widest text-neutral-500">
+        Establishing uplink…
+      </p>
+    </div>
+  );
+}
 
 /**
  * @license
@@ -14,18 +39,19 @@ import Team from "./pages/Team";
 export default function App() {
   return (
     <Router>
+      <ScrollToTop />
       <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/analysis" element={<Analysis />} />
-          <Route path="/methodology" element={<Methodology />} />
-          <Route path="/publications" element={<Publications />} />
-          <Route path="/team" element={<Team />} />
-          {/* Fallback to Home */}
-          <Route path="*" element={<Home />} />
-        </Routes>
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/analysis" element={<Analysis />} />
+            <Route path="/methodology" element={<Methodology />} />
+            <Route path="/publications" element={<Publications />} />
+            <Route path="/team" element={<Team />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </Layout>
     </Router>
   );
 }
-

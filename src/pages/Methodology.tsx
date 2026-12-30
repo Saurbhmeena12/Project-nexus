@@ -38,6 +38,7 @@ export default function Methodology() {
           <button
             key={concept.title}
             onClick={() => setActiveConcept(concept.title)}
+            aria-pressed={activeConcept === concept.title}
             className={`p-4 rounded-2xl border transition-all flex flex-col items-center gap-3 text-center ${
               activeConcept === concept.title
                 ? "bg-emerald-500 border-emerald-400 text-black shadow-[0_0_20px_rgba(16,185,129,0.3)]"
