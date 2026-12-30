@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { Atom, BarChart3, FlaskConical, BookOpen, NotebookPen, Users, Menu, X, Activity, SwatchBook } from "lucide-react";
+import { Atom, BarChart3, FlaskConical, BookOpen, NotebookPen, Users, Menu, X, Activity, SwatchBook, Microscope, Rocket, GraduationCap, Palette } from "lucide-react";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "../lib/utils";
@@ -9,8 +9,11 @@ import { useTheme } from "../lib/theme";
 const navItems = [
   { name: "Overview", path: "/", icon: Atom, hint: "Programme status" },
   { name: "Analysis", path: "/analysis", icon: BarChart3, hint: "Live telemetry & charts" },
-  { name: "Methodology", path: "/methodology", icon: FlaskConical, hint: "Core techniques" },
+  { name: "Science Lab", path: "/lab", icon: Microscope, hint: "Practicals, data & news" },
+  { name: "Projects", path: "/projects", icon: Rocket, hint: "Research programmes" },
   { name: "Publications", path: "/publications", icon: BookOpen, hint: "Paper library" },
+  { name: "Free Resources", path: "/resources", icon: GraduationCap, hint: "Papers, data, UI/UX & tools" },
+  { name: "Methodology", path: "/methodology", icon: FlaskConical, hint: "Core techniques" },
   { name: "Notebook", path: "/notebook", icon: NotebookPen, hint: "Database-backed notes" },
   { name: "Team", path: "/team", icon: Users, hint: "Researchers" },
 ];
@@ -52,7 +55,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 function ThemePicker() {
-  const { theme, themes, setThemeById } = useTheme();
+  const { theme, themes, setThemeById, customHex, setCustomColor } = useTheme();
   return (
     <div className="mt-6">
       <p className="px-3.5 mb-2 text-[10px] font-mono uppercase tracking-[0.25em] text-neutral-600 flex items-center gap-1.5">
@@ -73,6 +76,24 @@ function ThemePicker() {
             }
           />
         ))}
+        <label
+          title="Custom colour — pick any colour"
+          className={
+            "relative w-8 h-8 rounded-full cursor-pointer overflow-hidden flex items-center justify-center transition-transform hover:scale-110 " +
+            (theme.id === "custom" ? "ring-2 ring-white/80 ring-offset-2 ring-offset-neutral-950 scale-105" : "opacity-70 hover:opacity-100")
+          }
+          style={{ background: `conic-gradient(from 0deg, #f87171, #fbbf24, #34d399, #38bdf8, #a78bfa, #f472b6, #f87171)` }}
+        >
+          <Palette size={14} className="text-black pointer-events-none" />
+          <span className="sr-only">Custom colour theme</span>
+          <input
+            type="color"
+            value={customHex}
+            onChange={(e) => setCustomColor(e.target.value)}
+            className="absolute inset-0 opacity-0 cursor-pointer"
+            aria-label="Pick a custom accent colour"
+          />
+        </label>
         <span className="ml-1 text-[11px] font-mono text-neutral-400">{theme.name}</span>
       </div>
     </div>
@@ -110,7 +131,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           <span className="text-xs font-bold text-white flex items-center gap-1.5">
             <Activity size={13} className="text-teal-300" /> Sensor Network
           </span>
-          <span className="ml-auto text-[10px] font-mono text-neutral-500">v2.1.0</span>
+          <span className="ml-auto text-[10px] font-mono text-neutral-500">v2.2.0</span>
         </div>
         <div className="flex items-baseline justify-between text-[11px] font-mono text-neutral-500">
           <span>{researchData.activeNodes} nodes online</span>

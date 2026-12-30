@@ -1,7 +1,7 @@
 {
   "name": "nexus-research-portal",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Nexus Research Portal — scientific research analysis and data visualization platform with AI-powered insights.",
   "type": "module",
   "scripts": {

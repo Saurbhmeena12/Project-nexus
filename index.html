@@ -20,6 +20,10 @@
       try {
         var a = localStorage.getItem('nexus-accent');
         if (a) document.documentElement.dataset.accent = a;
+        if (a === 'custom') {
+          var c = localStorage.getItem('nexus-accent-custom');
+          if (c) document.documentElement.style.setProperty('--ta-400', c);
+        }
       } catch (e) {}
     </script>
     <title>Nexus Research Portal — Quantum Synchronization in Biological Systems</title>

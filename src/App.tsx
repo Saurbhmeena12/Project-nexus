@@ -12,6 +12,9 @@ const Methodology = lazy(() => import("./pages/Methodology"));
 const Publications = lazy(() => import("./pages/Publications"));
 const Team = lazy(() => import("./pages/Team"));
 const Notebook = lazy(() => import("./pages/Notebook"));
+const Lab = lazy(() => import("./pages/Lab"));
+const Projects = lazy(() => import("./pages/Projects"));
+const Resources = lazy(() => import("./pages/Resources"));
 
 /** Reset scroll position on navigation (SPA default keeps old offset). */
 function ScrollToTop() {
@@ -51,6 +54,9 @@ export default function App() {
               <Route path="/methodology" element={<Methodology />} />
               <Route path="/publications" element={<Publications />} />
               <Route path="/notebook" element={<Notebook />} />
+              <Route path="/lab" element={<Lab />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/resources" element={<Resources />} />
               <Route path="/team" element={<Team />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

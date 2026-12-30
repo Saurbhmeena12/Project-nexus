@@ -19,13 +19,25 @@ with AI-powered summaries, methodology explainers, and a research assistant
 - **Publications** — year-tabbed, searchable library with expandable
   abstracts and downloadable citations.
 - **Team** — researcher profiles with contact links.
+- **Science Lab** (`/lab`) — hands-on practical experiments (materials,
+  method, safety, observation prompts) whose observations save into the
+  Notebook database; searchable New Data explorer with CSV export; and
+  the latest science dispatches.
+- **Projects** (`/projects`) — research programmes with status,
+  progress, leads and tags; filterable by Active / Recruiting / Completed.
+- **Free Resources** (`/resources`) — curated free library: research
+  papers (arXiv, PubMed Central…), open datasets, free courses,
+  UI/UX & design assets (Figma, Google Fonts, Coolors…) and tools —
+  searchable with category filters.
 - **Lab Notebook** — persistent notes (create/edit/pin/delete/search/tag
   filters) stored in a browser **IndexedDB database** (`src/lib/db.ts`),
   seeded once from `src/data/notes.json`; publication bookmarks persist
   in the same database. Works offline, no backend required.
-- **Accent themes** — four switchable themes (Quantum Teal, Solar Amber,
-  Ultraviolet, Rose Plasma) from the sidebar palette; the whole UI —
-  including chart colours — follows, persisted across visits.
+- **Accent themes** — six switchable themes (Quantum Teal, Solar Amber,
+  Ultraviolet, Rose Plasma, Ocean Depth, Verdant) plus a **custom colour
+  picker** that derives a full shade scale and harmonious secondary
+  automatically; the whole UI — including chart colours — follows,
+  persisted across visits.
 - **Research Assistant** — floating chat widget with conversation history;
   works offline with locally generated answers when no Gemini key is set.
 
@@ -77,6 +89,9 @@ npm run dev                  # http://localhost:3000
 | `/publications` | Publications library |
 | `/team` | Team profiles |
 | `/notebook` | Lab Notebook (IndexedDB) |
+| `/lab` | Science Lab — practicals, datasets, science news |
+| `/projects` | Research projects |
+| `/resources` | Free resources library |
 | anything else | 404 page |
 
 ## Project structure
@@ -101,6 +116,26 @@ Netlify (`public/_redirects`); for other hosts, route all paths to
 `/index.html`.
 
 ## Changelog
+
+### 2.2.0 — Resources, Projects, Science Lab & colour themes
+
+- **Free Resources** (`/resources`): 24 curated free resources across
+  Research Papers, Datasets & Data, Courses & Learning, UI/UX & Design,
+  and Tools & Publishing — searchable, category-filtered, external links.
+- **Science Lab** (`/lab`): four hands-on practicals (enzyme catalysis,
+  pendulum physics, DNA extraction, cardboard spectroscope) with a
+  one-click "save observation to Notebook" (IndexedDB); a New Data
+  explorer over 8 datasets with live search and CSV export; and a
+  New in Science dispatch column.
+- **Projects** (`/projects`): six research programmes with status
+  filters (Active / Recruiting / Completed), animated progress, leads.
+- **More research papers:** Publications grows to 8 papers (open
+  benchmarks, lab curriculum, research-interface design study).
+- **Colour themes:** two new accent themes (Ocean Depth, Verdant) and a
+  **custom colour picker** (sidebar palette well) that derives shades
+  and a hue-rotated secondary, persisted in localStorage.
+- Home gains an "Explore the Platform" strip; sidebar grows to nine
+  destinations. All previous behaviour preserved.
 
 ### 2.1.0 — Database, Lab Notebook & accent themes
 

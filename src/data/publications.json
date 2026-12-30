@@ -5,7 +5,10 @@
     "title": "Quantum Entanglement in Avian Magnetoreception: A High-Resolution Map",
     "journal": "Nature Physics",
     "authors": "Vance, E., Thorne, J., et al.",
-    "tags": ["Quantum Biology", "Biophysics"],
+    "tags": [
+      "Quantum Biology",
+      "Biophysics"
+    ],
     "abstract": "We present the first room-temperature observation of quantum coherence lifetimes exceeding 100 microseconds in the cryptochrome proteins of migrating Passerines. Our findings suggest a novel error-correction mechanism occurring at the synaptic interface."
   },
   {
@@ -14,7 +17,10 @@
     "title": "Recursive Branching in Neural Networks: From Theory to Observation",
     "journal": "Journal of Frontiers in Science",
     "authors": "Chen, S., Vance, E.",
-    "tags": ["Neural Networks", "Complexity"],
+    "tags": [
+      "Neural Networks",
+      "Complexity"
+    ],
     "abstract": "This study explores the recursive nature of synaptic firing during high-demand cognitive tasks. By utilizing sub-atomic computational modeling, we identified patterns that mirror fractal geometry in pre-frontal cortex transitions."
   },
   {
@@ -23,7 +29,10 @@
     "title": "Metabolic Probabilities: Quantum Tunneling in Enzymatic Catalysis",
     "journal": "The Biophysical Review",
     "authors": "Thorne, J.",
-    "tags": ["Enzymology", "Quantum Mechanics"],
+    "tags": [
+      "Enzymology",
+      "Quantum Mechanics"
+    ],
     "abstract": "Investigating the acceleration of enzymatic reaction rates through heavy-atom quantum tunneling. We demonstrate that traditional transition state theory underestimates metabolic velocity by 15-20%."
   },
   {
@@ -32,7 +41,10 @@
     "title": "Early Observations of Coherence in Photosynthetic Complexes",
     "journal": "Nexus Foundational Papers",
     "authors": "Nexus Collective",
-    "tags": ["Photosynthesis", "History"],
+    "tags": [
+      "Photosynthesis",
+      "History"
+    ],
     "abstract": "Review of foundational experiments that first hinted at quantum efficiency in energy transfer within chlorosomes."
   },
   {
@@ -41,7 +53,46 @@
     "title": "Mycelial Signaling Protocols: A Non-Local Perspective",
     "journal": "Theoretical Ecology",
     "authors": "Thorne, J., Chen, S.",
-    "tags": ["Biology", "Networks"],
+    "tags": [
+      "Biology",
+      "Networks"
+    ],
     "abstract": "Proposing a framework for non-local signaling in fungal networks based on observed phase synchronization in nutrient transport."
+  },
+  {
+    "id": 6,
+    "year": "2026",
+    "title": "Open Benchmarks for Coherence-Lifetime Measurement at Biological Temperatures",
+    "journal": "Nexus Open Methods",
+    "authors": "Aris, M., Vance, E.",
+    "tags": [
+      "Open Science",
+      "Benchmarks"
+    ],
+    "abstract": "We release the first community benchmark for room-temperature coherence-lifetime measurement: calibrated sample sets, sensor-drift logs and a scoring protocol that any laboratory can run. Code and data are public under CC BY 4.0."
+  },
+  {
+    "id": 7,
+    "year": "2026",
+    "title": "From Lab to Classroom: A Practical Curriculum for Quantum Biology",
+    "journal": "Journal of Science Education Research",
+    "authors": "Chen, S., Thorne, J.",
+    "tags": [
+      "Education",
+      "Practicals"
+    ],
+    "abstract": "A four-week practical curriculum translating quantum-biology concepts into hands-on school activities \u2014 enzyme kinetics, pendulum dynamics, DNA extraction and cardboard spectroscopy \u2014 assessed across 12 pilot classrooms."
+  },
+  {
+    "id": 8,
+    "year": "2025",
+    "title": "Designing Trustworthy Research Interfaces: Notes on the Nexus Portal",
+    "journal": "Human-Computer Interaction Quarterly",
+    "authors": "Aris, M., Chen, S.",
+    "tags": [
+      "UI/UX",
+      "Open Science"
+    ],
+    "abstract": "Case study of designing a research portal where live telemetry, peer-reviewed papers and persistent lab notebooks share one interface \u2014 covering theme systems, offline-first behaviour and accessibility under laboratory conditions."
   }
 ]

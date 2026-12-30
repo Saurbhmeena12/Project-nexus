@@ -35,6 +35,24 @@
   --tb-400: #e879f9;
   --tb-500: #d946ef;
 }
+:root[data-accent="ocean"] {
+  --ta-200: #bae6fd;
+  --ta-300: #7dd3fc;
+  --ta-400: #38bdf8;
+  --ta-500: #0ea5e9;
+  --tb-300: #a5b4fc;
+  --tb-400: #818cf8;
+  --tb-500: #6366f1;
+}
+:root[data-accent="verdant"] {
+  --ta-200: #a7f3d0;
+  --ta-300: #6ee7b7;
+  --ta-400: #34d399;
+  --ta-500: #10b981;
+  --tb-300: #bef264;
+  --tb-400: #a3e635;
+  --tb-500: #84cc16;
+}
 :root[data-accent="rose"] {
   --ta-200: #fecdd3;
   --ta-300: #fda4af;

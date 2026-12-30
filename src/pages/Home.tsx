@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { AreaChart, Area, ResponsiveContainer, Tooltip } from "recharts";
 import {
   Sparkles, ArrowRight, ArrowUpRight, Activity, Zap, Shield,
-  FlaskConical, BookOpen, Users, NotebookPen,
+  FlaskConical, BookOpen, Users, NotebookPen, Microscope, Rocket, GraduationCap,
 } from "lucide-react";
 import { getResearchSummary, isAIEnabled } from "../lib/gemini";
 import { useTheme } from "../lib/theme";
@@ -69,6 +69,32 @@ function ProgressRing({ percent }: { percent: number }) {
         </span>
         <span className="text-[9px] font-mono uppercase tracking-widest text-neutral-500 mt-1">Complete</span>
       </div>
+
+      {/* Explore the platform */}
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold text-white font-display tracking-tight">Explore the Platform</h2>
+        <div className="grid sm:grid-cols-3 gap-4">
+          {[
+            { title: "Science Lab", desc: "Hands-on practicals, new data & science news", path: "/lab", icon: Microscope },
+            { title: "Projects", desc: "Research programmes you can join", path: "/projects", icon: Rocket },
+            { title: "Free Resources", desc: "Papers, datasets, courses & UI/UX libraries", path: "/resources", icon: GraduationCap },
+          ].map((tile, i) => (
+            <motion.div key={tile.path} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 + i * 0.08 }}>
+              <Link
+                to={tile.path}
+                className="group block p-6 rounded-3xl border border-white/10 bg-gradient-to-br from-teal-400/[0.08] to-transparent hover:border-teal-400/40 transition-all"
+              >
+                <tile.icon size={24} className="text-teal-300 group-hover:scale-110 transition-transform" />
+                <p className="font-display text-lg font-bold text-white mt-3 flex items-center gap-1.5">
+                  {tile.title}
+                  <ArrowUpRight size={16} className="text-neutral-500 group-hover:text-teal-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </p>
+                <p className="text-sm text-neutral-500 mt-1">{tile.desc}</p>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
