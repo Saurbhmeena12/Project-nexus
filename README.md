@@ -9,9 +9,11 @@ with AI-powered summaries, methodology explainers, and a research assistant
 
 - **Overview** — programme status (progress, nodes, throughput), recent
   findings, and an AI synthesis summary.
-- **Analysis** — temporal signal-vs-entropy chart and sub-atomic distribution
-  with working filters (time window, series toggles) and a downloadable
-  CSV dataset (`public/dataset_v42.csv`).
+- **Analysis** — **live node telemetry** (simulated real-time streaming:
+  pick NODE_01–04, pause/resume, 1×/2×/4× speed, live signal/entropy/
+  coherence KPIs), plus the recorded temporal signal-vs-entropy chart and
+  sub-atomic distribution with working filters (time window, series
+  toggles) and a downloadable CSV dataset (`public/dataset_v42.csv`).
 - **Methodology** — interactive explainers for the four core research
   techniques, with the research lifecycle.
 - **Publications** — year-tabbed, searchable library with expandable
@@ -73,7 +75,7 @@ npm run dev                  # http://localhost:3000
 
 ```
 src/
-  components/   Layout, Navbar, ResearchAssistant
+  components/   Layout, Sidebar, LiveTelemetry, ResearchAssistant
   data/         Static content (research, analysis, publications, team JSON)
   lib/          gemini.ts (AI layer + offline fallbacks), utils.ts
   pages/        Home, Analysis, Methodology, Publications, Team, NotFound
@@ -91,6 +93,22 @@ Netlify (`public/_redirects`); for other hosts, route all paths to
 `/index.html`.
 
 ## Changelog
+
+### 2.0.0 — UI redesign + Live Telemetry
+
+- **New UI design ("instrument deck"):** left-sidebar navigation with
+  network-status card (mobile drawer + top bar), blueprint-grid backdrop
+  with accent glows, Space Grotesk display type, teal→cyan gradient
+  accent system replacing the emerald/neutral theme, glassy panel cards,
+  animated count-ups, progress ring and signal sparkline on Home, and
+  bento-style quick-link tiles.
+- **New feature — Live Node Telemetry** on the Analysis page: simulated
+  real-time sensor stream per node (NODE_01–04) with play/pause, speed
+  control, live KPIs (signal, entropy, coherence index), and a streaming
+  chart.
+- Favicon redrawn as an atom mark in the new gradient; version bumped
+  to 2.0.0. All v1 behaviour (filters, search, downloads, offline AI)
+  preserved.
 
 ### 1.0.0 — Dec 2026 update
 

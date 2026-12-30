@@ -62,7 +62,7 @@ export default function Publications() {
   return (
     <div className="space-y-12">
       <div className="space-y-4">
-        <h1 className="text-4xl font-bold text-white tracking-tight">Publications & Research Papers</h1>
+        <h1 className="font-display text-4xl md:text-5xl font-bold text-white tracking-tight">Publications & Research Papers</h1>
         <p className="text-neutral-500 max-w-2xl">Access our library of peer-reviewed research, whitepapers, and technical documentation defining the edge of modular physics.</p>
       </div>
 
@@ -77,7 +77,7 @@ export default function Publications() {
               className={cn(
                 "px-6 py-2 rounded-xl text-sm font-bold tracking-tight transition-all",
                 activeTab === tab
-                  ? "bg-emerald-500 text-black shadow-lg"
+                  ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-black shadow-[0_0_20px_rgba(45,212,191,0.3)]"
                   : "text-neutral-400 hover:text-neutral-200"
               )}
             >
@@ -93,7 +93,7 @@ export default function Publications() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search title, author, journal, tag…"
-            className="w-full bg-neutral-900 border border-neutral-800 rounded-2xl py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-emerald-500 transition-colors"
+            className="w-full bg-neutral-900 border border-neutral-800 rounded-2xl py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-teal-500 transition-colors"
           />
         </label>
       </div>
@@ -108,18 +108,18 @@ export default function Publications() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="p-6 rounded-3xl bg-neutral-900 border border-neutral-800 hover:border-emerald-500/30 transition-all group"
+              className="p-6 rounded-3xl border border-white/10 bg-panel/80 backdrop-blur hover:border-teal-400/40 transition-all group"
             >
               <div className="flex flex-col md:flex-row justify-between gap-4 items-start">
                 <div className="space-y-3 flex-1">
                   <div className="flex flex-wrap gap-2">
                     {pub.tags.map(tag => (
-                      <span key={tag} className="px-2 py-0.5 rounded-md bg-neutral-800 text-[10px] uppercase font-mono tracking-widest text-emerald-500 border border-neutral-700">
+                      <span key={tag} className="px-2 py-0.5 rounded-md bg-neutral-800 text-[10px] uppercase font-mono tracking-widest text-teal-500 border border-neutral-700">
                         {tag}
                       </span>
                     ))}
                   </div>
-                  <h3 className="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors leading-tight">
+                  <h3 className="text-xl font-bold text-white group-hover:text-teal-400 transition-colors leading-tight">
                     {pub.title}
                   </h3>
                   <div className="flex items-center gap-4 text-xs text-neutral-500 font-mono">
@@ -148,7 +148,7 @@ export default function Publications() {
                     onClick={() => downloadCitation(pub)}
                     aria-label={`Download citation for "${pub.title}"`}
                     title="Download citation (.txt)"
-                    className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500 hover:text-black transition-all"
+                    className="p-2 rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/20 hover:bg-teal-500 hover:text-black transition-all"
                   >
                     <Download size={18} />
                   </button>
@@ -186,14 +186,14 @@ export default function Publications() {
             <p className="text-neutral-400">
               No publications in <span className="text-white font-bold">{activeTab}</span>
               {query.trim() && (
-                <> match “<span className="text-emerald-400">{query.trim()}</span>”</>
+                <> match “<span className="text-teal-400">{query.trim()}</span>”</>
               )}
               .
             </p>
             {query.trim() && (
               <button
                 onClick={() => setQuery("")}
-                className="text-sm font-bold text-emerald-400 hover:text-emerald-300 transition-colors"
+                className="text-sm font-bold text-teal-400 hover:text-teal-300 transition-colors"
               >
                 Clear search
               </button>
@@ -210,7 +210,7 @@ export default function Publications() {
         </div>
         <a
           href="mailto:library@nexus-institute.example?subject=Full%20Library%20Access%20Request"
-          className="bg-white text-black px-8 py-3 rounded-xl font-bold hover:bg-neutral-200 transition-all whitespace-nowrap"
+          className="bg-gradient-to-r from-teal-400 to-cyan-400 text-black px-8 py-3 rounded-xl font-bold hover:opacity-95 transition-opacity whitespace-nowrap"
         >
           Contact Library
         </a>

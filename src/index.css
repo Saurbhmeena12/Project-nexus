@@ -1,10 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-serif: "Cormorant Garamond", serif;
+
+  /* v2 "instrument deck" accent system (teal → cyan on near-black) */
+  --color-accent: #2dd4bf;
+  --color-accent-2: #22d3ee;
+  --color-panel: #101418;
 }
 
 @layer base {
@@ -17,12 +23,21 @@
   }
 
   ::selection {
-    @apply bg-emerald-500/90 text-black;
+    @apply bg-teal-400/90 text-black;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-emerald-400;
+    @apply outline-2 outline-offset-2 outline-teal-300;
   }
+}
+
+/* Blueprint grid backdrop (fixed layer in Layout) */
+.bg-blueprint {
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
 }
 
 /* Custom Scrollbar */

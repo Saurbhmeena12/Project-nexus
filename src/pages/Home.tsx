@@ -1,9 +1,81 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { Sparkles, ArrowRight, Activity, Zap, Shield, Microscope, BookOpen } from "lucide-react";
+import { AreaChart, Area, ResponsiveContainer, Tooltip } from "recharts";
+import {
+  Sparkles, ArrowRight, ArrowUpRight, Activity, Zap, Shield,
+  FlaskConical, BookOpen, Users,
+} from "lucide-react";
 import { getResearchSummary, isAIEnabled } from "../lib/gemini";
 import researchData from "../data/research.json";
+import analysisData from "../data/analysis.json";
+
+/** Animated integer count-up (ease-out cubic, ~1.2s). */
+function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
+  const [display, setDisplay] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const start = performance.now();
+    const duration = 1200;
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / duration);
+      setDisplay(Math.round(value * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return (
+    <>
+      {display}
+      {suffix}
+    </>
+  );
+}
+
+/** Circular programme-progress indicator. */
+function ProgressRing({ percent }: { percent: number }) {
+  const r = 34;
+  const circumference = 2 * Math.PI * r;
+  return (
+    <div className="relative w-24 h-24 shrink-0" role="img" aria-label={`Programme ${percent}% complete`}>
+      <svg viewBox="0 0 84 84" className="w-24 h-24 -rotate-90">
+        <circle cx="42" cy="42" r={r} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="7" />
+        <motion.circle
+          cx="42"
+          cy="42"
+          r={r}
+          fill="none"
+          stroke="url(#ringGradient)"
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          initial={{ strokeDashoffset: circumference }}
+          animate={{ strokeDashoffset: circumference * (1 - percent / 100) }}
+          transition={{ duration: 1.4, ease: "easeOut", delay: 0.3 }}
+        />
+        <defs>
+          <linearGradient id="ringGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#2dd4bf" />
+            <stop offset="100%" stopColor="#22d3ee" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="font-display text-xl font-bold text-white leading-none">
+          <CountUp value={percent} suffix="%" />
+        </span>
+        <span className="text-[9px] font-mono uppercase tracking-widest text-neutral-500 mt-1">Complete</span>
+      </div>
+    </div>
+  );
+}
+
+const quickLinks = [
+  { title: "Methodology", desc: "Inside our four core techniques", path: "/methodology", icon: FlaskConical },
+  { title: "Publications", desc: "Search the paper library", path: "/publications", icon: BookOpen },
+  { title: "Team", desc: "Meet the researchers", path: "/team", icon: Users },
+];
 
 export default function Home() {
   const [summary, setSummary] = useState<string | null>(null);
@@ -18,153 +90,193 @@ export default function Home() {
     loadSummary();
   }, []);
 
+  const metrics = [
+    { label: "Overall Progress", value: <CountUp value={researchData.progress} suffix="%" />, icon: Activity },
+    { label: "Active Nodes", value: <CountUp value={researchData.activeNodes} />, icon: Zap },
+    { label: "Data Throughput", value: researchData.dataThroughput, icon: Shield },
+    { label: "Efficiency Gain", value: researchData.efficiencyGain, icon: Activity },
+  ];
+
   return (
-    <div className="space-y-12">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl bg-neutral-900 border border-neutral-800 p-8 md:p-16">
-        <div className="relative z-10 max-w-2xl space-y-6">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-mono tracking-widest uppercase"
-          >
-            <Microscope size={14} /> Active Research Project
-          </motion.div>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-bold tracking-tighter text-white"
-          >
-            {researchData.project}
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-neutral-400 italic font-serif"
-          >
-            {researchData.missionStatement}
-          </motion.p>
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="pt-4"
-          >
-            <div className="flex flex-wrap gap-3">
+    <div className="space-y-8">
+      {/* Hero bento */}
+      <section className="grid lg:grid-cols-5 gap-6">
+        <div className="lg:col-span-3 relative overflow-hidden rounded-3xl border border-white/10 bg-panel/80 backdrop-blur p-8 md:p-12">
+          <div aria-hidden="true" className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-teal-400/15 blur-[80px] pointer-events-none" />
+          <div className="relative space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-400/10 border border-teal-400/25 text-teal-300 text-[11px] font-mono tracking-[0.2em] uppercase"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+              Active Research Programme
+            </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.08 }}
+              className="font-display text-4xl md:text-[3.4rem] font-bold tracking-tight leading-[1.05] text-white"
+            >
+              Quantum Synchronization in{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-cyan-400">Biological Systems</span>
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.16 }}
+              className="text-lg text-neutral-400 italic font-serif leading-relaxed max-w-xl"
+            >
+              {researchData.missionStatement}
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.24 }}
+              className="flex flex-wrap gap-3 pt-2"
+            >
               <Link
                 to="/analysis"
-                className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black px-6 py-3 rounded-xl font-bold transition-all"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-teal-400 to-cyan-400 text-black px-6 py-3 rounded-xl font-bold shadow-[0_0_28px_rgba(45,212,191,0.35)] hover:shadow-[0_0_36px_rgba(45,212,191,0.55)] hover:opacity-95 transition-all"
               >
-                Explore Data <ArrowRight size={18} />
+                Live Analysis <ArrowRight size={18} />
               </Link>
               <Link
                 to="/publications"
-                className="flex items-center gap-2 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-white px-6 py-3 rounded-xl font-bold transition-all"
+                className="inline-flex items-center gap-2 border border-white/15 bg-white/5 hover:bg-white/10 text-white px-6 py-3 rounded-xl font-bold transition-all"
               >
-                <BookOpen size={18} /> Publications
+                <BookOpen size={18} className="text-teal-300" /> Publications
               </Link>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Signal snapshot tile */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+          className="lg:col-span-2 rounded-3xl border border-white/10 bg-panel/80 backdrop-blur p-6 flex flex-col"
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-neutral-500">Signal Snapshot</p>
+              <p className="font-display text-lg font-bold text-white mt-1">Today&apos;s primary signal</p>
+              <p className="text-xs text-neutral-500 font-mono mt-0.5">08:00 – 18:00 · all nodes</p>
             </div>
-          </motion.div>
-        </div>
-        
-        {/* Abstract design elements */}
-        <div className="absolute top-0 right-0 w-1/2 h-full hidden lg:block opacity-20 pointer-events-none">
-          <div className="absolute inset-0 bg-gradient-to-l from-emerald-500/30 to-transparent" />
-          <svg className="w-full h-full text-emerald-500" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <path d="M0,50 Q25,0 50,50 T100,50" fill="none" stroke="currentColor" strokeWidth="0.5" />
-            <path d="M0,60 Q25,10 50,60 T100,60" fill="none" stroke="currentColor" strokeWidth="0.2" />
-            <path d="M0,40 Q25,-10 50,40 T100,40" fill="none" stroke="currentColor" strokeWidth="0.2" />
-          </svg>
-        </div>
+            <ProgressRing percent={researchData.progress} />
+          </div>
+          <div className="flex-1 min-h-[130px] mt-4">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={analysisData.trendData} margin={{ top: 4, right: 4, bottom: 0, left: 4 }}>
+                <defs>
+                  <linearGradient id="heroSpark" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#2dd4bf" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#2dd4bf" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <Tooltip
+                  contentStyle={{ backgroundColor: "#101418", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "10px" }}
+                  itemStyle={{ color: "#fff", fontSize: "12px" }}
+                  labelStyle={{ color: "#a3a3a3", fontSize: "11px" }}
+                />
+                <Area type="monotone" dataKey="signal" stroke="#2dd4bf" strokeWidth={2} fill="url(#heroSpark)" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+          <Link to="/analysis" className="inline-flex items-center gap-1.5 text-sm font-bold text-teal-300 hover:text-teal-200 transition-colors mt-2">
+            Open live telemetry <ArrowUpRight size={15} />
+          </Link>
+        </motion.div>
       </section>
 
-      {/* Metrics Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {[
-          { label: "Overall Progress", value: `${researchData.progress}%`, icon: Activity },
-          { label: "Active Nodes", value: researchData.activeNodes, icon: Zap },
-          { label: "Data Throughput", value: researchData.dataThroughput, icon: Shield },
-          { label: "Efficiency Gain", value: researchData.efficiencyGain, icon: Activity },
-        ].map((metric, i) => (
+      {/* Metrics */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {metrics.map((metric, i) => (
           <motion.div
             key={metric.label}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-            className="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2 hover:border-emerald-500/50 transition-colors cursor-default"
+            transition={{ delay: 0.1 + i * 0.08 }}
+            className="group p-5 rounded-2xl border border-white/10 bg-panel/80 backdrop-blur hover:border-teal-400/40 transition-colors"
           >
             <div className="flex justify-between items-start">
-              <span className="text-neutral-500 text-xs font-mono uppercase tracking-wider">{metric.label}</span>
-              <metric.icon className="text-emerald-500" size={16} />
+              <span className="text-neutral-500 text-[10px] font-mono uppercase tracking-[0.2em]">{metric.label}</span>
+              <metric.icon className="text-teal-300 group-hover:text-teal-200 transition-colors" size={16} />
             </div>
-            <div className="text-2xl font-bold font-mono text-white tracking-tight">{metric.value}</div>
-            {metric.label === "Overall Progress" && (
-              <div
-                className="h-1.5 rounded-full bg-neutral-800 overflow-hidden"
-                role="progressbar"
-                aria-valuenow={researchData.progress}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label="Overall research progress"
-              >
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${researchData.progress}%` }}
-                  transition={{ duration: 1, delay: 0.3 }}
-                  className="h-full rounded-full bg-emerald-500"
-                />
-              </div>
-            )}
+            <div className="text-2xl md:text-[1.7rem] font-bold font-mono text-white tracking-tight mt-2">{metric.value}</div>
           </motion.div>
         ))}
       </div>
 
-      {/* AI Insight Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-6">
-          <div className="flex items-center gap-3">
-            <Sparkles className="text-emerald-400" size={24} />
-            <h2 className="text-2xl font-bold text-white tracking-tight">AI Synthesis Analysis</h2>
+      {/* AI synthesis + findings */}
+      <div className="grid lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="text-xl font-bold text-white font-display tracking-tight flex items-center gap-2.5">
+              <Sparkles className="text-teal-300" size={21} /> AI Synthesis Analysis
+            </h2>
             {!isAIEnabled && (
-              <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500 border border-neutral-800 rounded-full px-2.5 py-1">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500 border border-white/10 rounded-full px-2.5 py-1">
                 Offline synthesis — configure Gemini for live AI
               </span>
             )}
           </div>
-          <div className="p-8 rounded-3xl bg-emerald-500/5 border border-emerald-500/10 min-h-[200px]">
+          <div className="p-7 rounded-3xl border border-teal-400/20 bg-gradient-to-br from-teal-400/[0.07] to-transparent min-h-[190px]">
             {loading ? (
-              <div className="flex flex-col gap-4 animate-pulse">
-                <div className="h-4 bg-emerald-500/20 rounded w-3/4"></div>
-                <div className="h-4 bg-emerald-500/20 rounded w-full"></div>
-                <div className="h-4 bg-emerald-500/20 rounded w-5/6"></div>
+              <div className="flex flex-col gap-4 animate-pulse" aria-label="Loading synthesis">
+                <div className="h-4 bg-teal-400/15 rounded w-3/4" />
+                <div className="h-4 bg-teal-400/15 rounded w-full" />
+                <div className="h-4 bg-teal-400/15 rounded w-5/6" />
               </div>
             ) : (
-              <p className="text-emerald-100/80 leading-relaxed font-sans prose prose-invert max-w-none">
-                {summary}
-              </p>
+              <p className="text-neutral-200/90 leading-relaxed whitespace-pre-wrap">{summary}</p>
             )}
           </div>
         </div>
 
-        <div className="space-y-6">
-          <h2 className="text-2xl font-bold text-white tracking-tight">Recent Findings</h2>
-          <div className="space-y-4">
+        <div className="space-y-4">
+          <h2 className="text-xl font-bold text-white font-display tracking-tight">Recent Findings</h2>
+          <div className="space-y-3">
             {researchData.recentFindings.map((finding, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.5 + i * 0.1 }}
-                className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 text-sm text-neutral-400 hover:text-neutral-200 transition-colors"
+                transition={{ delay: 0.4 + i * 0.09 }}
+                className="flex gap-3 p-4 rounded-2xl border border-white/10 bg-panel/80 text-sm text-neutral-300 hover:border-teal-400/30 transition-colors"
               >
-                <span className="text-emerald-500 font-mono mr-2">[{i+1}]</span>
-                {finding}
+                <span className="shrink-0 w-6 h-6 rounded-lg bg-gradient-to-br from-teal-400/25 to-cyan-400/10 border border-teal-400/30 text-teal-300 font-mono text-xs font-bold flex items-center justify-center">
+                  {i + 1}
+                </span>
+                <span className="leading-relaxed">{finding}</span>
               </motion.div>
             ))}
           </div>
         </div>
+      </div>
+
+      {/* Quick links */}
+      <div className="grid sm:grid-cols-3 gap-4">
+        {quickLinks.map((link, i) => (
+          <motion.div key={link.path} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.08 }}>
+            <Link
+              to={link.path}
+              className="group flex items-center gap-4 p-5 rounded-2xl border border-white/10 bg-panel/80 hover:border-teal-400/40 hover:bg-teal-400/[0.04] transition-all"
+            >
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-400/20 to-cyan-400/10 border border-teal-400/25 text-teal-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <link.icon size={20} />
+              </div>
+              <div className="min-w-0">
+                <p className="font-display font-bold text-white flex items-center gap-1.5">
+                  {link.title}
+                  <ArrowUpRight size={15} className="text-neutral-500 group-hover:text-teal-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </p>
+                <p className="text-xs text-neutral-500 mt-0.5 truncate">{link.desc}</p>
+              </div>
+            </Link>
+          </motion.div>
+        ))}
       </div>
     </div>
   );

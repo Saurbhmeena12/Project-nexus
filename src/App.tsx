@@ -23,7 +23,7 @@ function ScrollToTop() {
 function PageFallback() {
   return (
     <div className="py-24 flex flex-col items-center gap-4" aria-label="Loading page">
-      <div className="w-10 h-10 rounded-full border-2 border-neutral-800 border-t-emerald-400 animate-spin" />
+      <div className="w-10 h-10 rounded-full border-2 border-white/10 border-t-teal-300 animate-spin" />
       <p className="text-xs font-mono uppercase tracking-widest text-neutral-500">
         Establishing uplink…
       </p>

@@ -59,14 +59,14 @@ export default function ResearchAssistant() {
             {/* Header */}
             <div className="p-4 border-b border-neutral-800 bg-neutral-900 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                <div className="w-8 h-8 rounded-lg bg-teal-500/20 flex items-center justify-center text-teal-400">
                   <Sparkles size={16} />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-white tracking-tight">Research Assistant</h3>
                   <div className="flex items-center gap-1">
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[10px] text-emerald-500 uppercase font-mono tracking-widest">Systems Active</span>
+                    <div className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse" />
+                    <span className="text-[10px] text-teal-500 uppercase font-mono tracking-widest">Systems Active</span>
                   </div>
                 </div>
               </div>
@@ -94,7 +94,7 @@ export default function ResearchAssistant() {
                   <div className={cn(
                     "p-3 rounded-2xl text-sm leading-relaxed",
                     msg.role === "user" 
-                      ? "bg-emerald-500 text-black font-medium rounded-tr-none" 
+                      ? "bg-teal-500 text-black font-medium rounded-tr-none" 
                       : "bg-neutral-800 text-neutral-200 rounded-tl-none border border-neutral-700"
                   )}>
                     {msg.text}
@@ -103,9 +103,9 @@ export default function ResearchAssistant() {
               ))}
               {isTyping && (
                 <div className="flex items-center gap-2 text-neutral-500 italic text-xs ml-2">
-                  <div className="w-1 h-1 bg-emerald-500 rounded-full animate-bounce" />
-                  <div className="w-1 h-1 bg-emerald-500 rounded-full animate-bounce [animation-delay:0.2s]" />
-                  <div className="w-1 h-1 bg-emerald-500 rounded-full animate-bounce [animation-delay:0.4s]" />
+                  <div className="w-1 h-1 bg-teal-500 rounded-full animate-bounce" />
+                  <div className="w-1 h-1 bg-teal-500 rounded-full animate-bounce [animation-delay:0.2s]" />
+                  <div className="w-1 h-1 bg-teal-500 rounded-full animate-bounce [animation-delay:0.4s]" />
                   Synthesizing insight...
                 </div>
               )}
@@ -122,12 +122,12 @@ export default function ResearchAssistant() {
                   autoFocus
                   aria-label="Message the research assistant"
                   placeholder="Ask about methodology or data..."
-                  className="w-full bg-neutral-800 border border-neutral-700 rounded-xl py-3 pl-4 pr-12 text-sm text-white focus:outline-none focus:border-emerald-500 transition-all placeholder:text-neutral-500"
+                  className="w-full bg-neutral-800 border border-neutral-700 rounded-xl py-3 pl-4 pr-12 text-sm text-white focus:outline-none focus:border-teal-500 transition-all placeholder:text-neutral-500"
                 />
                 <button
                   onClick={() => handleSend()}
                   disabled={!input.trim() || isTyping}
-                  className="absolute right-2 top-1.5 p-1.5 rounded-lg bg-emerald-500 text-black hover:bg-emerald-400 disabled:opacity-50 disabled:grayscale transition-all"
+                  className="absolute right-2 top-1.5 p-1.5 rounded-lg bg-teal-500 text-black hover:bg-teal-400 disabled:opacity-50 disabled:grayscale transition-all"
                 >
                   <Send size={16} />
                 </button>
@@ -144,10 +144,10 @@ export default function ResearchAssistant() {
         aria-label={isOpen ? "Close research assistant" : "Open research assistant"}
         aria-expanded={isOpen}
         className={cn(
-          "w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl transition-all",
+          "w-14 h-14 rounded-2xl flex items-center justify-center shadow-[0_0_28px_rgba(45,212,191,0.4)] transition-all",
           isOpen 
             ? "bg-neutral-800 text-white border border-neutral-700" 
-            : "bg-emerald-500 text-black hover:bg-emerald-400"
+            : "bg-teal-500 text-black hover:bg-teal-400"
         )}
       >
         {isOpen ? <X size={24} /> : <MessageSquare size={24} />}

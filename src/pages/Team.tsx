@@ -17,7 +17,7 @@ export default function Team() {
   return (
     <div className="space-y-16">
       <div className="max-w-2xl">
-        <h1 className="text-4xl font-bold text-white tracking-tight">The Minds of Nexus</h1>
+        <h1 className="font-display text-4xl md:text-5xl font-bold text-white tracking-tight">The Minds of Nexus</h1>
         <p className="text-neutral-500 mt-4 text-lg">A multidisciplinary collective dedicated to uncovering the fundamental structures of existence.</p>
       </div>
 
@@ -28,19 +28,19 @@ export default function Team() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: i * 0.1 }}
-            className="group p-8 rounded-3xl bg-neutral-900 border border-neutral-800 hover:border-emerald-500/30 transition-all hover:bg-neutral-900/50 flex flex-col"
+            className="group p-8 rounded-3xl border border-white/10 bg-panel/80 backdrop-blur hover:border-teal-400/40 transition-all flex flex-col"
           >
             <div className="flex items-center gap-4 mb-6">
               {/* Initials avatar: no external stock-photo dependency. */}
               <div
                 aria-hidden="true"
-                className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl font-bold font-mono ring-2 ring-neutral-800 group-hover:ring-emerald-500/50 transition-all"
+                className="w-16 h-16 rounded-2xl bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center text-xl font-bold font-mono ring-2 ring-neutral-800 group-hover:ring-teal-500/50 transition-all"
               >
                 {initials(member.name)}
               </div>
               <div>
                 <h3 className="text-xl font-bold text-white">{member.name}</h3>
-                <p className="text-emerald-500 text-xs font-mono uppercase font-bold tracking-widest">{member.role}</p>
+                <p className="text-teal-500 text-xs font-mono uppercase font-bold tracking-widest">{member.role}</p>
               </div>
             </div>
             <p className="text-neutral-400 text-sm leading-relaxed mb-6 italic">
@@ -49,7 +49,7 @@ export default function Team() {
             <div className="mt-auto pt-4 border-t border-neutral-800">
               <a
                 href={`mailto:${member.email}`}
-                className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-emerald-400 transition-colors"
+                className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-teal-400 transition-colors"
                 aria-label={`Email ${member.name}`}
               >
                 <Mail size={16} />
@@ -60,12 +60,12 @@ export default function Team() {
         ))}
       </div>
 
-      <section className="p-12 rounded-3xl bg-emerald-500/5 border border-emerald-500/10 text-center space-y-6">
+      <section className="p-12 rounded-3xl bg-teal-500/5 border border-teal-500/10 text-center space-y-6">
         <h3 className="text-2xl font-bold text-white">Want to join the mission?</h3>
         <p className="text-neutral-400 max-w-xl mx-auto">We are always looking for exceptional physicists, engineers, and philosophers to join our research efforts.</p>
         <a
           href="mailto:careers@nexus-institute.example?subject=Research%20Role%20Application"
-          className="inline-flex items-center gap-2 bg-emerald-500 text-black px-8 py-3 rounded-xl font-bold hover:bg-emerald-400 transition-all"
+          className="inline-flex items-center gap-2 bg-gradient-to-r from-teal-400 to-cyan-400 text-black px-8 py-3 rounded-xl font-bold shadow-[0_0_24px_rgba(45,212,191,0.3)] hover:opacity-95 transition-opacity"
         >
           View Openings <ArrowRight size={18} />
         </a>
