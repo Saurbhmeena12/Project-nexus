@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { FileText, ChevronDown, ChevronUp, Download, Eye, Calendar, Tag, Search, SearchX } from "lucide-react";
+import { FileText, ChevronDown, ChevronUp, Download, Eye, Calendar, Tag, Search, SearchX, Bookmark } from "lucide-react";
+import { getBookmarks, toggleBookmark } from "../lib/db";
 import publications from "../data/publications.json";
 import { cn } from "../lib/utils";
 
@@ -46,18 +47,43 @@ export default function Publications() {
   const [activeTab, setActiveTab] = useState(tabs[0]);
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [query, setQuery] = useState("");
+  const [bookmarked, setBookmarked] = useState<Set<number>>(new Set());
+  const [bookmarksOnly, setBookmarksOnly] = useState(false);
+
+  // Bookmarks persist in IndexedDB (see src/lib/db.ts).
+  useEffect(() => {
+    let cancelled = false;
+    getBookmarks()
+      .then((keys) => { if (!cancelled) setBookmarked(new Set([...keys].map(Number))); })
+      .catch((err) => console.error("Load bookmarks failed:", err));
+    return () => { cancelled = true; };
+  }, []);
+
+  async function handleToggleBookmark(pubId: number) {
+    try {
+      const saved = await toggleBookmark(pubId);
+      setBookmarked((prev) => {
+        const next = new Set(prev);
+        if (saved) next.add(pubId); else next.delete(pubId);
+        return next;
+      });
+    } catch (err) {
+      console.error("Toggle bookmark failed:", err);
+    }
+  }
 
   const filteredPubs = useMemo(() => {
     const q = query.trim().toLowerCase();
     return publications.filter((p) => {
       if (p.year !== activeTab) return false;
+      if (bookmarksOnly && !bookmarked.has(p.id)) return false;
       if (!q) return true;
       return [p.title, p.authors, p.journal, ...p.tags]
         .join(" ")
         .toLowerCase()
         .includes(q);
     });
-  }, [activeTab, query]);
+  }, [activeTab, query, bookmarksOnly, bookmarked]);
 
   return (
     <div className="space-y-12">
@@ -85,6 +111,19 @@ export default function Publications() {
             </button>
           ))}
         </div>
+        <button
+          onClick={() => setBookmarksOnly((v) => !v)}
+          aria-pressed={bookmarksOnly}
+          className={cn(
+            "flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-bold border transition-all whitespace-nowrap",
+            bookmarksOnly
+              ? "bg-gradient-to-r from-teal-400 to-cyan-400 text-black border-transparent"
+              : "bg-neutral-900 border border-white/10 text-neutral-400 hover:text-white"
+          )}
+        >
+          <Bookmark size={15} className={bookmarksOnly ? "fill-black" : ""} />
+          Bookmarked{bookmarked.size > 0 && <span className="font-mono text-xs">({bookmarked.size})</span>}
+        </button>
         <label className="relative md:ml-auto w-full md:w-80">
           <span className="sr-only">Search publications</span>
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 pointer-events-none" />
@@ -143,6 +182,20 @@ export default function Publications() {
                   >
                     {expandedId === pub.id ? <ChevronUp size={16} /> : <Eye size={16} />}
                     {expandedId === pub.id ? "Hide Abstract" : "View Abstract"}
+                  </button>
+                  <button
+                    onClick={() => handleToggleBookmark(pub.id)}
+                    aria-pressed={bookmarked.has(pub.id)}
+                    aria-label={bookmarked.has(pub.id) ? `Remove bookmark for "${pub.title}"` : `Bookmark "${pub.title}"`}
+                    title={bookmarked.has(pub.id) ? "Remove bookmark (saved in database)" : "Bookmark (saved in database)"}
+                    className={cn(
+                      "p-2 rounded-xl border transition-all",
+                      bookmarked.has(pub.id)
+                        ? "bg-teal-400/15 text-teal-300 border-teal-400/40"
+                        : "bg-neutral-900 border border-white/10 text-neutral-400 hover:text-teal-300 hover:border-teal-400/40"
+                    )}
+                  >
+                    <Bookmark size={18} className={bookmarked.has(pub.id) ? "fill-teal-300" : ""} />
                   </button>
                   <button
                     onClick={() => downloadCitation(pub)}

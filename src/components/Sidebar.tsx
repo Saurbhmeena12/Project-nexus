@@ -1,15 +1,17 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { Atom, BarChart3, FlaskConical, BookOpen, Users, Menu, X, Activity } from "lucide-react";
+import { Atom, BarChart3, FlaskConical, BookOpen, NotebookPen, Users, Menu, X, Activity, SwatchBook } from "lucide-react";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "../lib/utils";
 import researchData from "../data/research.json";
+import { useTheme } from "../lib/theme";
 
 const navItems = [
   { name: "Overview", path: "/", icon: Atom, hint: "Programme status" },
   { name: "Analysis", path: "/analysis", icon: BarChart3, hint: "Live telemetry & charts" },
   { name: "Methodology", path: "/methodology", icon: FlaskConical, hint: "Core techniques" },
   { name: "Publications", path: "/publications", icon: BookOpen, hint: "Paper library" },
+  { name: "Notebook", path: "/notebook", icon: NotebookPen, hint: "Database-backed notes" },
   { name: "Team", path: "/team", icon: Users, hint: "Researchers" },
 ];
 
@@ -49,6 +51,34 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+function ThemePicker() {
+  const { theme, themes, setThemeById } = useTheme();
+  return (
+    <div className="mt-6">
+      <p className="px-3.5 mb-2 text-[10px] font-mono uppercase tracking-[0.25em] text-neutral-600 flex items-center gap-1.5">
+        <SwatchBook size={12} className="text-teal-300" /> Accent Theme
+      </p>
+      <div className="flex items-center gap-2 px-3.5" role="group" aria-label="Accent theme">
+        {themes.map((t) => (
+          <button
+            key={t.id}
+            onClick={() => setThemeById(t.id)}
+            aria-pressed={theme.id === t.id}
+            aria-label={`${t.name} theme`}
+            title={t.name}
+            style={{ background: `linear-gradient(135deg, ${t.primary}, ${t.secondary})` }}
+            className={
+              "w-8 h-8 rounded-full transition-transform hover:scale-110 " +
+              (theme.id === t.id ? "ring-2 ring-white/80 ring-offset-2 ring-offset-neutral-950 scale-105" : "opacity-70 hover:opacity-100")
+            }
+          />
+        ))}
+        <span className="ml-1 text-[11px] font-mono text-neutral-400">{theme.name}</span>
+      </div>
+    </div>
+  );
+}
+
 function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex flex-col h-full">
@@ -67,6 +97,9 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         <NavList onNavigate={onNavigate} />
       </div>
 
+      {/* Accent theme picker */}
+      <ThemePicker />
+
       {/* Network status card */}
       <div className="mt-6 p-4 rounded-2xl border border-white/10 bg-white/[0.03] space-y-3">
         <div className="flex items-center gap-2">
@@ -77,7 +110,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           <span className="text-xs font-bold text-white flex items-center gap-1.5">
             <Activity size={13} className="text-teal-300" /> Sensor Network
           </span>
-          <span className="ml-auto text-[10px] font-mono text-neutral-500">v2.0.0</span>
+          <span className="ml-auto text-[10px] font-mono text-neutral-500">v2.1.0</span>
         </div>
         <div className="flex items-baseline justify-between text-[11px] font-mono text-neutral-500">
           <span>{researchData.activeNodes} nodes online</span>

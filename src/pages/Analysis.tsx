@@ -4,6 +4,7 @@ import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { Info, Download, Filter, Radio } from "lucide-react";
 import { cn } from "../lib/utils";
 import LiveTelemetry from "../components/LiveTelemetry";
+import { useTheme } from "../lib/theme";
 import data from "../data/analysis.json";
 
 const { trendData, compositionData } = data;
@@ -23,6 +24,7 @@ const tooltipStyle = {
 };
 
 export default function Analysis() {
+  const { theme } = useTheme();
   const [timeRange, setTimeRange] = useState<TimeRange>("all");
   const [showSignal, setShowSignal] = useState(true);
   const [showEntropy, setShowEntropy] = useState(true);
@@ -117,11 +119,11 @@ export default function Analysis() {
             </h3>
             <div className="flex items-center gap-4 text-xs font-mono">
               <div className={cn("flex items-center gap-2 transition-opacity", !showSignal && "opacity-30")}>
-                <div className="w-2 h-2 rounded-full bg-teal-400" />
+                <div className="w-2 h-2 rounded-full" style={{ backgroundColor: theme.primary }} />
                 <span className="text-neutral-400 uppercase tracking-tighter">Primary Signal</span>
               </div>
               <div className={cn("flex items-center gap-2 transition-opacity", !showEntropy && "opacity-30")}>
-                <div className="w-2 h-2 rounded-full bg-amber-400" />
+                <div className="w-2 h-2 rounded-full" style={{ backgroundColor: theme.entropy }} />
                 <span className="text-neutral-400 uppercase tracking-tighter">System Entropy</span>
               </div>
             </div>
@@ -132,8 +134,8 @@ export default function Analysis() {
               <AreaChart data={filteredTrendData}>
                 <defs>
                   <linearGradient id="colorSignal" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2dd4bf" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#2dd4bf" stopOpacity={0} />
+                    <stop offset="5%" stopColor={theme.primary} stopOpacity={0.3} />
+                    <stop offset="95%" stopColor={theme.primary} stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.07)" vertical={false} />
@@ -141,10 +143,10 @@ export default function Analysis() {
                 <YAxis stroke="#525252" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(val) => `${val}k`} />
                 <Tooltip {...tooltipStyle} />
                 {showSignal && (
-                  <Area type="monotone" dataKey="signal" stroke="#2dd4bf" strokeWidth={2} fillOpacity={1} fill="url(#colorSignal)" />
+                  <Area type="monotone" dataKey="signal" stroke={theme.primary} strokeWidth={2} fillOpacity={1} fill="url(#colorSignal)" />
                 )}
                 {showEntropy && (
-                  <Area type="monotone" dataKey="entropy" stroke="#f59e0b" strokeWidth={2} fill="transparent" />
+                  <Area type="monotone" dataKey="entropy" stroke={theme.entropy} strokeWidth={2} fill="transparent" />
                 )}
               </AreaChart>
             </ResponsiveContainer>
@@ -166,7 +168,7 @@ export default function Analysis() {
                   <XAxis type="number" hide />
                   <YAxis dataKey="name" type="category" stroke="#a3a3a3" fontSize={12} width={80} axisLine={false} tickLine={false} />
                   <Tooltip {...tooltipStyle} />
-                  <Bar dataKey="value" fill="#2dd4bf" radius={[0, 4, 4, 0]} />
+                  <Bar dataKey="value" fill={theme.primary} radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

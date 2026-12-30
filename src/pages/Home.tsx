@@ -4,9 +4,10 @@ import { motion } from "motion/react";
 import { AreaChart, Area, ResponsiveContainer, Tooltip } from "recharts";
 import {
   Sparkles, ArrowRight, ArrowUpRight, Activity, Zap, Shield,
-  FlaskConical, BookOpen, Users,
+  FlaskConical, BookOpen, Users, NotebookPen,
 } from "lucide-react";
 import { getResearchSummary, isAIEnabled } from "../lib/gemini";
+import { useTheme } from "../lib/theme";
 import researchData from "../data/research.json";
 import analysisData from "../data/analysis.json";
 
@@ -35,6 +36,7 @@ function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
 
 /** Circular programme-progress indicator. */
 function ProgressRing({ percent }: { percent: number }) {
+  const { theme } = useTheme();
   const r = 34;
   const circumference = 2 * Math.PI * r;
   return (
@@ -56,8 +58,8 @@ function ProgressRing({ percent }: { percent: number }) {
         />
         <defs>
           <linearGradient id="ringGradient" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2dd4bf" />
-            <stop offset="100%" stopColor="#22d3ee" />
+            <stop offset="0%" stopColor={theme.primary} />
+            <stop offset="100%" stopColor={theme.secondary} />
           </linearGradient>
         </defs>
       </svg>
@@ -75,9 +77,11 @@ const quickLinks = [
   { title: "Methodology", desc: "Inside our four core techniques", path: "/methodology", icon: FlaskConical },
   { title: "Publications", desc: "Search the paper library", path: "/publications", icon: BookOpen },
   { title: "Team", desc: "Meet the researchers", path: "/team", icon: Users },
+  { title: "Lab Notebook", desc: "Your database-backed notes", path: "/notebook", icon: NotebookPen },
 ];
 
 export default function Home() {
+  const { theme } = useTheme();
   const [summary, setSummary] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -171,8 +175,8 @@ export default function Home() {
               <AreaChart data={analysisData.trendData} margin={{ top: 4, right: 4, bottom: 0, left: 4 }}>
                 <defs>
                   <linearGradient id="heroSpark" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2dd4bf" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#2dd4bf" stopOpacity={0} />
+                    <stop offset="5%" stopColor={theme.primary} stopOpacity={0.35} />
+                    <stop offset="95%" stopColor={theme.primary} stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <Tooltip
@@ -180,7 +184,7 @@ export default function Home() {
                   itemStyle={{ color: "#fff", fontSize: "12px" }}
                   labelStyle={{ color: "#a3a3a3", fontSize: "11px" }}
                 />
-                <Area type="monotone" dataKey="signal" stroke="#2dd4bf" strokeWidth={2} fill="url(#heroSpark)" />
+                <Area type="monotone" dataKey="signal" stroke={theme.primary} strokeWidth={2} fill="url(#heroSpark)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -257,7 +261,7 @@ export default function Home() {
       </div>
 
       {/* Quick links */}
-      <div className="grid sm:grid-cols-3 gap-4">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {quickLinks.map((link, i) => (
           <motion.div key={link.path} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.08 }}>
             <Link

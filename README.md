@@ -19,6 +19,13 @@ with AI-powered summaries, methodology explainers, and a research assistant
 - **Publications** — year-tabbed, searchable library with expandable
   abstracts and downloadable citations.
 - **Team** — researcher profiles with contact links.
+- **Lab Notebook** — persistent notes (create/edit/pin/delete/search/tag
+  filters) stored in a browser **IndexedDB database** (`src/lib/db.ts`),
+  seeded once from `src/data/notes.json`; publication bookmarks persist
+  in the same database. Works offline, no backend required.
+- **Accent themes** — four switchable themes (Quantum Teal, Solar Amber,
+  Ultraviolet, Rose Plasma) from the sidebar palette; the whole UI —
+  including chart colours — follows, persisted across visits.
 - **Research Assistant** — floating chat widget with conversation history;
   works offline with locally generated answers when no Gemini key is set.
 
@@ -69,6 +76,7 @@ npm run dev                  # http://localhost:3000
 | `/methodology` | Research methodology |
 | `/publications` | Publications library |
 | `/team` | Team profiles |
+| `/notebook` | Lab Notebook (IndexedDB) |
 | anything else | 404 page |
 
 ## Project structure
@@ -77,8 +85,8 @@ npm run dev                  # http://localhost:3000
 src/
   components/   Layout, Sidebar, LiveTelemetry, ResearchAssistant
   data/         Static content (research, analysis, publications, team JSON)
-  lib/          gemini.ts (AI layer + offline fallbacks), utils.ts
-  pages/        Home, Analysis, Methodology, Publications, Team, NotFound
+  lib/          gemini.ts (AI layer + offline fallbacks), db.ts (IndexedDB), theme.tsx, utils.ts
+  pages/        Home, Analysis, Methodology, Publications, Notebook, Team, NotFound
 public/         favicon.svg, dataset_v42.csv
 ```
 
@@ -93,6 +101,21 @@ Netlify (`public/_redirects`); for other hosts, route all paths to
 `/index.html`.
 
 ## Changelog
+
+### 2.1.0 — Database, Lab Notebook & accent themes
+
+- **New database:** an IndexedDB layer (`src/lib/db.ts`, via `idb`) with
+  typed `notes`, `bookmarks`, and `meta` stores — the portal's first
+  real persistence, fully client-side (static hosting friendly).
+- **New feature — Lab Notebook** (`/notebook`): create/edit/pin/delete
+  notes with tags, search, and tag filters; seeded once with sample
+  notes; publication **bookmarks** persisted in the same database.
+- **Best theme update — accent themes:** the teal/cyan utility scales
+  are remapped onto CSS variables, so four themes (Quantum Teal, Solar
+  Amber, Ultraviolet, Rose Plasma) re-skin the entire UI — including
+  Recharts series colours — instantly. Picker lives in the sidebar;
+  choice persists in `localStorage` and is applied pre-paint from
+  `index.html` (no flash).
 
 ### 2.0.0 — UI redesign + Live Telemetry
 

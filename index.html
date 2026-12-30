@@ -15,6 +15,13 @@
     />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the saved accent theme before first paint (no flash).
+      try {
+        var a = localStorage.getItem('nexus-accent');
+        if (a) document.documentElement.dataset.accent = a;
+      } catch (e) {}
+    </script>
     <title>Nexus Research Portal — Quantum Synchronization in Biological Systems</title>
   </head>
   <body>

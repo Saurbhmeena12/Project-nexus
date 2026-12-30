@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import Layout from "./components/Layout";
 import NotFound from "./pages/NotFound";
+import { ThemeProvider } from "./lib/theme";
 
 // Route-level code splitting: each page loads on demand instead of one
 // ~1 MB bundle up front.
@@ -10,6 +11,7 @@ const Analysis = lazy(() => import("./pages/Analysis"));
 const Methodology = lazy(() => import("./pages/Methodology"));
 const Publications = lazy(() => import("./pages/Publications"));
 const Team = lazy(() => import("./pages/Team"));
+const Notebook = lazy(() => import("./pages/Notebook"));
 
 /** Reset scroll position on navigation (SPA default keeps old offset). */
 function ScrollToTop() {
@@ -38,20 +40,23 @@ function PageFallback() {
 
 export default function App() {
   return (
-    <Router>
-      <ScrollToTop />
-      <Layout>
-        <Suspense fallback={<PageFallback />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/analysis" element={<Analysis />} />
-            <Route path="/methodology" element={<Methodology />} />
-            <Route path="/publications" element={<Publications />} />
-            <Route path="/team" element={<Team />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </Layout>
-    </Router>
+    <ThemeProvider>
+      <Router>
+        <ScrollToTop />
+        <Layout>
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/analysis" element={<Analysis />} />
+              <Route path="/methodology" element={<Methodology />} />
+              <Route path="/publications" element={<Publications />} />
+              <Route path="/notebook" element={<Notebook />} />
+              <Route path="/team" element={<Team />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </Layout>
+      </Router>
+    </ThemeProvider>
   );
 }

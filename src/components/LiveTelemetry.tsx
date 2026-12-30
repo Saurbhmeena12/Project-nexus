@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { Play, Pause, Radio, Waves, Gauge, BrainCircuit } from "lucide-react";
 import { cn } from "../lib/utils";
+import { useTheme } from "../lib/theme";
 
 interface TelemetryPoint {
   t: string;
@@ -41,6 +42,7 @@ function seedHistory(nodeIndex: number): TelemetryPoint[] {
 }
 
 export default function LiveTelemetry() {
+  const { theme } = useTheme();
   const [nodeIndex, setNodeIndex] = useState(0);
   const [running, setRunning] = useState(true);
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
@@ -183,8 +185,8 @@ export default function LiveTelemetry() {
           <AreaChart data={data} margin={{ top: 5, right: 5, bottom: 0, left: -18 }}>
             <defs>
               <linearGradient id="liveSignal" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#2dd4bf" stopOpacity={0.35} />
-                <stop offset="95%" stopColor="#2dd4bf" stopOpacity={0} />
+                <stop offset="5%" stopColor={theme.primary} stopOpacity={0.35} />
+                <stop offset="95%" stopColor={theme.primary} stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.07)" vertical={false} />
@@ -196,8 +198,8 @@ export default function LiveTelemetry() {
               itemStyle={{ color: "#fff", fontSize: "12px" }}
               labelStyle={{ color: "#a3a3a3", fontSize: "11px" }}
             />
-            <Area yAxisId="signal" type="monotone" dataKey="signal" name="Signal" stroke="#2dd4bf" strokeWidth={2} fill="url(#liveSignal)" isAnimationActive={false} dot={false} />
-            <Area yAxisId="entropy" type="monotone" dataKey="entropy" name="Entropy" stroke="#f59e0b" strokeWidth={1.5} fill="transparent" isAnimationActive={false} dot={false} />
+            <Area yAxisId="signal" type="monotone" dataKey="signal" name="Signal" stroke={theme.primary} strokeWidth={2} fill="url(#liveSignal)" isAnimationActive={false} dot={false} />
+            <Area yAxisId="entropy" type="monotone" dataKey="entropy" name="Entropy" stroke={theme.entropy} strokeWidth={1.5} fill="transparent" isAnimationActive={false} dot={false} />
           </AreaChart>
         </ResponsiveContainer>
       </div>
