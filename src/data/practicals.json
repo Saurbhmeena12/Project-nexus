@@ -1,0 +1,70 @@
+[
+  {
+    "id": "catalase-potato",
+    "title": "Enzyme Activity: Catalase in Potato",
+    "domain": "Biology · Enzymes",
+    "difficulty": "Easy",
+    "duration": "30 min",
+    "materials": ["Raw potato", "Hydrogen peroxide (3%)", "Knife & board", "Measuring cylinder or ruler", "Timer"],
+    "steps": [
+      "Cut potato cylinders of equal length (2 cm) and note their surface areas.",
+      "Place one cylinder in peroxide solution and start the timer.",
+      "Measure the height of oxygen foam produced after 1, 2 and 5 minutes.",
+      "Repeat with a boiled potato cylinder — the enzyme is denatured by heat.",
+      "Compare rates and relate them to active-site theory."
+    ],
+    "safety": "Wear eye protection. Hydrogen peroxide is an irritant — wash hands after. Never ingest.",
+    "observation": "Record foam heights per minute for raw vs boiled potato. Does the rate stay constant, accelerate, or slow as substrate is used up? Connect your graph to the enzyme-tunnelling paper in Publications."
+  },
+  {
+    "id": "pendulum",
+    "title": "Pendulum Period vs Length",
+    "domain": "Physics · Mechanics",
+    "difficulty": "Easy",
+    "duration": "40 min",
+    "materials": ["String (1 m)", "Mass (e.g. steel nut)", "Clamp stand or door hook", "Stopwatch", "Metre ruler"],
+    "steps": [
+      "Set pendulum lengths of 20, 40, 60, 80 and 100 cm.",
+      "Time 10 complete oscillations for each length; divide by 10 for the period.",
+      "Plot period (y) against length (x) — look for the curved relationship.",
+      "Now plot period against the square root of length — it should straighten.",
+      "From the gradient, calculate g and compare with 9.81 m/s²."
+    ],
+    "safety": "Keep the swing path clear of faces. Clamp the stand firmly before starting.",
+    "observation": "Which plot is linear? Record your g estimate and its percentage error. What single systematic mistake would shift every point the same way?"
+  },
+  {
+    "id": "banana-dna",
+    "title": "DNA Extraction from Banana",
+    "domain": "Biology · Genetics",
+    "difficulty": "Medium",
+    "duration": "45 min",
+    "materials": ["Ripe banana", "Extraction buffer (water + salt + washing-up liquid)", "Coffee filter", "Clear glass", "Cold isopropyl alcohol", "Skewer"],
+    "steps": [
+      "Mash half a banana with 100 ml extraction buffer for 2 minutes.",
+      "Filter the mixture through the coffee filter into the glass.",
+      "Slowly pour cold alcohol down the side so it layers on top.",
+      "Wait 2 minutes — white strands should appear at the interface.",
+      "Twirl the strands onto the skewer and examine them in light."
+    ],
+    "safety": "Do not drink the alcohol or mixture. Wash hands after handling. Adult supervision for glassware.",
+    "observation": "Sketch the DNA strands you spooled. Why does DNA precipitate in alcohol but not in water? Which step breaks open the cell and nuclear membranes?"
+  },
+  {
+    "id": "spectroscope",
+    "title": "Build a Cardboard Spectroscope",
+    "domain": "Physics · Light",
+    "difficulty": "Medium",
+    "duration": "60 min",
+    "materials": ["Shoebox & lid", "CD or DVD fragment (diffraction grating)", "Craft knife", "Black paper", "Tape", "Smartphone torch"],
+    "steps": [
+      "Cut a narrow slit in one end of the box; mount the CD fragment opposite it, angled.",
+      "Cover all light leaks with black paper; keep one viewing hole.",
+      "Point the slit at a bright source (window, torch, LED lamp).",
+      "Look through the hole and sketch the rainbow spectrum you see.",
+      "Compare spectra from sunlight, LED and CFL sources — count the dark lines."
+    ],
+    "safety": "Never point the spectroscope at the Sun directly. An adult should do the cutting.",
+    "observation": "Draw each spectrum. Which source shows distinct coloured bands (emission lines) and which shows a smooth rainbow? How does each source produce its light?"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "title": "Quantum Coherence Mapping Platform",
+    "summary": "High-precision mapping of coherence lifetimes across biological systems using 124 synchronised sensing nodes and ultrafast optical probing.",
+    "status": "Active",
+    "progress": 78,
+    "domain": "Quantum Biology",
+    "lead": "Dr. Elena Vance",
+    "tags": ["Quantum optics", "Sensors", "WebGL viz"],
+    "link": { "label": "See publications", "path": "/publications" }
+  },
+  {
+    "id": 2,
+    "title": "Mycelial Network Simulator & Field Kit",
+    "summary": "An open simulator and low-cost field sensor kit for studying non-local signalling in fungal networks — designed for schools and citizen scientists.",
+    "status": "Recruiting",
+    "progress": 34,
+    "domain": "Ecology & Networks",
+    "lead": "Prof. Julian Thorne",
+    "tags": ["Citizen science", "IoT sensors", "Open hardware"],
+    "link": { "label": "Try the Science Lab", "path": "/lab" }
+  },
+  {
+    "id": 3,
+    "title": "Avian Magnetoreception Dataset v2",
+    "summary": "Second-generation open dataset of cryptochrome coherence measurements in migrating passerines, with full provenance and sensor calibration logs.",
+    "status": "Active",
+    "progress": 61,
+    "domain": "Data & Open Science",
+    "lead": "Marcus Aris",
+    "tags": ["Open data", "DOI", "Calibration"],
+    "link": { "label": "Explore live data", "path": "/analysis" }
+  },
+  {
+    "id": 4,
+    "title": "Neural Synchronisation Visualiser",
+    "summary": "Interactive visualisation of phase relationships in synaptic firing traces, built on recursive-branching analysis of pre-frontal transitions.",
+    "status": "Active",
+    "progress": 52,
+    "domain": "Computational Neuroscience",
+    "lead": "Dr. Sarah Chen",
+    "tags": ["Visualisation", "Fractals", "Real-time"],
+    "link": { "label": "Read the methodology", "path": "/methodology" }
+  },
+  {
+    "id": 5,
+    "title": "Enzyme Tunnelling Model — Open Release",
+    "summary": "First-principles quantum model of heavy-atom tunnelling in enzymatic catalysis, released as open code with benchmark datasets.",
+    "status": "Completed",
+    "progress": 100,
+    "domain": "Computational Chemistry",
+    "lead": "Prof. Julian Thorne",
+    "tags": ["Open source", "Hamiltonians", "Benchmarks"],
+    "link": { "label": "Get the paper", "path": "/publications" }
+  },
+  {
+    "id": 6,
+    "title": "Photosynthesis Coherence Archive",
+    "summary": "Digitised foundational measurements of coherence in photosynthetic complexes, restored and re-analysed with modern sub-atomic models.",
+    "status": "Completed",
+    "progress": 100,
+    "domain": "Quantum Biology",
+    "lead": "Nexus Collective",
+    "tags": ["Archive", "History of science", "Re-analysis"],
+    "link": { "label": "Browse the archive", "path": "/publications" }
+  }
+]

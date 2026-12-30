@@ -3,11 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta
+      name="description"
+      content="Nexus Research Portal — high-level scientific research analysis and data visualization on quantum synchronization in biological systems, with AI-powered insights."
+    />
+    <meta property="og:title" content="Nexus Research Portal" />
+    <meta
+      property="og:description"
+      content="Quantum Synchronization in Biological Systems: signal analysis, methodology, publications and team profiles."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the saved accent theme before first paint (no flash).
+      try {
+        var a = localStorage.getItem('nexus-accent');
+        if (a) document.documentElement.dataset.accent = a;
+        if (a === 'custom') {
+          var c = localStorage.getItem('nexus-accent-custom');
+          if (c) document.documentElement.style.setProperty('--ta-400', c);
+        }
+      } catch (e) {}
+    </script>
+    <title>Nexus Research Portal — Quantum Synchronization in Biological Systems</title>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

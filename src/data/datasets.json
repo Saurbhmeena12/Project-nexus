@@ -1,0 +1,10 @@
+[
+  { "name": "Nexus Signal Dataset v4.2", "domain": "Quantum Biology", "size": "9 records · 4 KB", "format": "CSV", "updated": "2026-04-20", "license": "CC BY 4.0", "source": "Nexus Node Network" },
+  { "name": "Avian Cryptochrome Coherence Atlas", "domain": "Quantum Biology", "size": "1.2M samples · 380 MB", "format": "Parquet", "updated": "2026-03-02", "license": "CC BY 4.0", "source": "Project Nexus" },
+  { "name": "Synaptic Firing Traces (open subset)", "domain": "Neuroscience", "size": "48k traces · 1.1 GB", "format": "HDF5", "updated": "2025-11-18", "license": "CC0 1.0", "source": "Nexus Collective" },
+  { "name": "CERN Open Data — Collision Events 2012", "domain": "Particle Physics", "size": "2.7 TB (subset online)", "format": "ROOT / CSV", "updated": "2025-09-30", "license": "CC0 1.0", "source": "CERN" },
+  { "name": "Iris & Sensor Benchmark Suite", "domain": "Machine Learning", "size": "60 datasets · 220 MB", "format": "CSV / ARFF", "updated": "2026-01-12", "license": "CC BY 4.0", "source": "UCI Repository" },
+  { "name": "Global Temperature Anomalies 1880–2025", "domain": "Climate Science", "size": "1,752 records · 90 KB", "format": "CSV", "updated": "2026-02-08", "license": "Public domain", "source": "NOAA / NASA GISS" },
+  { "name": "Protein Structures — AlphaFold Sample", "domain": "Structural Biology", "size": "214M predictions (sample)", "format": "PDB / mmCIF", "updated": "2025-12-05", "license": "CC BY 4.0", "source": "DeepMind / EMBL-EBI" },
+  { "name": "Open Access Papers Metadata (2025)", "domain": "Open Science", "size": "4.6M records · 12 GB", "format": "JSONL", "updated": "2026-04-01", "license": "CC0 1.0", "source": "OpenAlex" }
+]

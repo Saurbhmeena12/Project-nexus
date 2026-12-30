@@ -28,7 +28,7 @@ export default function Methodology() {
   return (
     <div className="max-w-4xl mx-auto space-y-12">
       <div className="text-center space-y-4">
-        <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">Our Methodology</h1>
+        <h1 className="font-display text-4xl md:text-5xl font-bold text-white tracking-tight">Our Methodology</h1>
         <p className="text-neutral-500 text-lg">Pioneering ethical research through advanced computational heuristics.</p>
       </div>
 
@@ -38,9 +38,10 @@ export default function Methodology() {
           <button
             key={concept.title}
             onClick={() => setActiveConcept(concept.title)}
+            aria-pressed={activeConcept === concept.title}
             className={`p-4 rounded-2xl border transition-all flex flex-col items-center gap-3 text-center ${
               activeConcept === concept.title
-                ? "bg-emerald-500 border-emerald-400 text-black shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+                ? "bg-gradient-to-r from-teal-400 to-cyan-400 border-teal-300 text-black shadow-[0_0_24px_rgba(45,212,191,0.35)]"
                 : "bg-neutral-900 border-neutral-800 text-neutral-400 hover:border-neutral-700"
             }`}
           >
@@ -58,12 +59,12 @@ export default function Methodology() {
         className="relative overflow-hidden p-8 md:p-12 rounded-3xl bg-neutral-900 border border-neutral-800"
       >
         <div className="absolute top-0 right-0 p-4">
-          <Sparkles className="text-emerald-500/20" size={60} />
+          <Sparkles className="text-teal-500/20" size={60} />
         </div>
 
         <div className="relative space-y-6">
           <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-            <Search className="text-emerald-500" size={24} />
+            <Search className="text-teal-500" size={24} />
             Understanding {activeConcept}
           </h2>
           
@@ -94,7 +95,7 @@ export default function Methodology() {
             { step: "03", title: "Peer Verification", desc: "Automated and human-in-the-loop verification of derived insights and patterns." },
           ].map((item) => (
             <div key={item.step} className="space-y-2">
-              <div className="text-4xl font-black text-emerald-500/20 font-mono">{item.step}</div>
+              <div className="text-4xl font-black text-teal-500/20 font-mono">{item.step}</div>
               <h4 className="text-lg font-bold text-white">{item.title}</h4>
               <p className="text-sm text-neutral-500 leading-relaxed">{item.desc}</p>
             </div>

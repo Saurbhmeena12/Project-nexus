@@ -1,16 +1,116 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap');
 @import "tailwindcss";
+
+/*
+ * Accent themes (v2.1): the teal and cyan utility scales are remapped
+ * onto --ta / --tb variables (primary and secondary), so every existing
+ * teal or cyan utility class follows the selected theme. The matching
+ * hex values for charts live in src/lib/theme.tsx — keep them in sync.
+ * Default (:root) is the Quantum theme; [data-accent] blocks override.
+ */
+:root {
+  --ta-200: #99f6e4;
+  --ta-300: #5eead4;
+  --ta-400: #2dd4bf;
+  --ta-500: #14b8a6;
+  --tb-300: #67e8f9;
+  --tb-400: #22d3ee;
+  --tb-500: #06b6d4;
+}
+:root[data-accent="solar"] {
+  --ta-200: #fde68a;
+  --ta-300: #fcd34d;
+  --ta-400: #f59e0b;
+  --ta-500: #d97706;
+  --tb-300: #fdba74;
+  --tb-400: #fb923c;
+  --tb-500: #f97316;
+}
+:root[data-accent="ultraviolet"] {
+  --ta-200: #ddd6fe;
+  --ta-300: #c4b5fd;
+  --ta-400: #a78bfa;
+  --ta-500: #8b5cf6;
+  --tb-300: #f0abfc;
+  --tb-400: #e879f9;
+  --tb-500: #d946ef;
+}
+:root[data-accent="ocean"] {
+  --ta-200: #bae6fd;
+  --ta-300: #7dd3fc;
+  --ta-400: #38bdf8;
+  --ta-500: #0ea5e9;
+  --tb-300: #a5b4fc;
+  --tb-400: #818cf8;
+  --tb-500: #6366f1;
+}
+:root[data-accent="verdant"] {
+  --ta-200: #a7f3d0;
+  --ta-300: #6ee7b7;
+  --ta-400: #34d399;
+  --ta-500: #10b981;
+  --tb-300: #bef264;
+  --tb-400: #a3e635;
+  --tb-500: #84cc16;
+}
+:root[data-accent="rose"] {
+  --ta-200: #fecdd3;
+  --ta-300: #fda4af;
+  --ta-400: #fb7185;
+  --ta-500: #f43f5e;
+  --tb-300: #f9a8d4;
+  --tb-400: #f472b6;
+  --tb-500: #ec4899;
+}
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-serif: "Cormorant Garamond", serif;
+
+  /* v2 "instrument deck" accent system (teal → cyan on near-black) */
+  --color-accent: var(--ta-400);
+  --color-accent-2: var(--tb-400);
+  --color-panel: #101418;
+
+  /* Theme-remappable accent scales (resolve through --ta-*/--tb-*) */
+  --color-teal-200: var(--ta-200);
+  --color-teal-300: var(--ta-300);
+  --color-teal-400: var(--ta-400);
+  --color-teal-500: var(--ta-500);
+  --color-cyan-300: var(--tb-300);
+  --color-cyan-400: var(--tb-400);
+  --color-cyan-500: var(--tb-500);
 }
 
 @layer base {
-  body {
-    @apply bg-neutral-950 text-neutral-200 select-none;
+  html {
+    scroll-behavior: smooth;
   }
+
+  body {
+    @apply bg-neutral-950 text-neutral-200 antialiased;
+  }
+
+  ::selection {
+    background: var(--ta-400);
+    @apply text-black;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ta-300);
+    outline-offset: 2px;
+  }
+}
+
+/* Blueprint grid backdrop (fixed layer in Layout) — follows accent */
+.bg-blueprint {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--ta-400) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ta-400) 5%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
 }
 
 /* Custom Scrollbar */

@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Cryptochrome coherence — replication checklist",
+    "body": "Before the next avian run:\n1. Verify pulse timing drift < 40 fs across NODE_01–03.\n2. Re-run the 100 µs lifetime control at 21°C and 37°C.\n3. Cross-check decay curves against the recursive-branching motifs from the March dataset.\nFlag any run where entropy stays above 2.4 for more than three consecutive samples.",
+    "tag": "Experiments",
+    "pinned": true
+  },
+  {
+    "title": "Questions for the peer review",
+    "body": "Reviewers of the mycelial signaling paper asked for (a) node-level confidence intervals on the phase-synchronization claim and (b) the raw nutrient-transport logs. Both are in dataset_v42 — export from the Analysis page and attach to the rebuttal draft.",
+    "tag": "Publications",
+    "pinned": false
+  }
+]

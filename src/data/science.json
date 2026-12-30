@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Room-temperature quantum coherence benchmark extended to bacterial proteins",
+    "source": "Nexus Internal Dispatch",
+    "date": "2026-04-18",
+    "tag": "Quantum Biology",
+    "summary": "Coherence lifetimes beyond 100 µs — the portal's flagship result — now reproduced in a second protein family, strengthening the case for an intrinsic error-correction mechanism."
+  },
+  {
+    "title": "AlphaFold-class models predict 200M+ protein structures, openly",
+    "source": "Open Science Roundup",
+    "date": "2026-03-27",
+    "tag": "Data & AI",
+    "summary": "The public protein-structure database passed 200 million predicted structures. Nexus datasets on the Lab page link to sample subsets you can explore today."
+  },
+  {
+    "title": "CERN releases legacy LHC collision data for education",
+    "source": "Open Data Wire",
+    "date": "2026-02-11",
+    "tag": "Particle Physics",
+    "summary": "Full 2012 collision events are now browsable in the browser — a landmark for open science and a great dataset for student data projects."
+  },
+  {
+    "title": "Mycelial networks show phase synchronisation in field trials",
+    "source": "Nexus Internal Dispatch",
+    "date": "2026-01-30",
+    "tag": "Ecology",
+    "summary": "Nutrient-transport phase locking across fungal networks held up outside the lab, feeding directly into the recruiting Mycelial Field Kit project."
+  }
+]
